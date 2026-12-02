@@ -95,12 +95,6 @@ export function Hero() {
       <div className="scrim" />
       <div className="glow glowone" />
       <div className="glow glowtwo" />
-      <div className="spark sparkone">
-        <Icon name="star" size={17} />
-      </div>
-      <div className="spark sparktwo">
-        <Icon name="star" size={11} />
-      </div>
       <div className="hero-inner">
         <div className="place">
           <span>Hawkwood</span>
@@ -179,7 +173,61 @@ export function FAQ({ full = false }) {
     </div>
   );
 }
-export function TreatmentRail() {
+const treatmentLinks = [
+  ...categories.map((c) => ({ label: c.name, href: "/treatments/" + c.slug })),
+  { label: "Gift vouchers", href: "/vouchers" },
+];
+
+function MotionStrip({ variant, label, items, renderLink }) {
+  const [paused, setPaused] = useState(false);
+  return (
+    <div className={"motion-strip " + variant} data-paused={paused}>
+      <div className="motion-window">
+        <div className="motion-track">
+          {[false, true].map((duplicate) => (
+            <div
+              key={String(duplicate)}
+              className="motion-set"
+              aria-hidden={duplicate || undefined}
+            >
+              {items.map((item) => renderLink(item, duplicate))}
+            </div>
+          ))}
+        </div>
+      </div>
+      <button
+        type="button"
+        className="motion-control"
+        aria-label={(paused ? "Play " : "Pause ") + label}
+        onClick={() => setPaused((value) => !value)}
+      >
+        <Icon name={paused ? "play" : "pause"} size={15} />
+      </button>
+    </div>
+  );
+}
+
+export function TreatmentRail({ moving = false }) {
+  if (moving)
+    return (
+      <nav aria-label="Treatment categories">
+        <MotionStrip
+          variant="names-strip"
+          label="treatment names"
+          items={treatmentLinks}
+          renderLink={(item, duplicate) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              tabIndex={duplicate ? -1 : undefined}
+              prefetch={false}
+            >
+              {item.label}
+            </Link>
+          )}
+        />
+      </nav>
+    );
   return (
     <nav className="rail" aria-label="Treatment categories">
       {categories.map((c) => (
@@ -343,8 +391,10 @@ export function VoucherBlock() {
 function TreatmentIndex({ photos, services }) {
   const [selected, setSelected] = useState("skin");
   const category = categories.find((c) => c.slug === selected);
-  const image =
-    selected === "waxing" ? "/media/studio.jpg" : imageFor(selected, photos);
+  const selectedIndex = categories.indexOf(category);
+  const orderedCategories = categories
+    .slice(selectedIndex)
+    .concat(categories.slice(0, selectedIndex));
   return (
     <section className="treatment-index" aria-labelledby="menu-heading">
       <div className="wrap">
@@ -393,18 +443,28 @@ function TreatmentIndex({ photos, services }) {
               );
             })}
           </div>
-          <figure className="index-visual">
-            <Photo
-              key={image}
-              src={image}
-              alt={
-                selected === "waxing"
-                  ? "Inside the Hawkwood studio"
-                  : category.heading + " from Claire’s album"
-              }
-            />
-            <figcaption>{category.heading}</figcaption>
-          </figure>
+          <MotionStrip
+            key={selected}
+            variant="service-strip"
+            label="service photographs"
+            items={orderedCategories}
+            renderLink={(c, duplicate) => (
+              <Link
+                key={c.slug}
+                className="service-frame"
+                href={"/treatments/" + c.slug}
+                tabIndex={duplicate ? -1 : undefined}
+                prefetch={false}
+              >
+                <Photo
+                  src={imageFor(c.slug, photos) || "/media/studio.jpg"}
+                  alt=""
+                  sizes="(max-width: 760px) 76vw, 35vw"
+                />
+                <span>{c.heading}</span>
+              </Link>
+            )}
+          />
         </div>
       </div>
     </section>
@@ -449,26 +509,31 @@ export function Home({ photos }) {
           <figcaption>Inside the treatment room</figcaption>
         </figure>
       </section>
-      <TreatmentRail />
+      <TreatmentRail moving />
       <section className="discovery wrap">
         <header>
           <span className="eyebrow">At the studio</span>
           <h2>Find your treatment</h2>
         </header>
-        <div className="discovery-grid">
-          {["lashes", "brows", "nails"].map((slug) => {
-            const c = categories.find((i) => i.slug === slug);
+        <MotionStrip
+          variant="photo-strip"
+          label="featured treatments"
+          items={["lashes", "brows", "nails", "skin"]}
+          renderLink={(slug, duplicate) => {
+            const c = categories.find((item) => item.slug === slug);
             return (
               <Link
-                className="discovery-card"
                 key={slug}
+                className="discovery-card"
                 href={"/treatments/" + slug}
+                tabIndex={duplicate ? -1 : undefined}
+                prefetch={false}
               >
                 <span className="discovery-photo">
                   <Photo
                     src={imageFor(slug, photos)}
-                    alt={c.heading + " at Lush Ladies Beauty"}
-                    sizes="(max-width: 640px) 76vw, 31vw"
+                    alt=""
+                    sizes="(max-width: 640px) 70vw, 30vw"
                   />
                 </span>
                 <span className="discovery-title">
@@ -477,8 +542,8 @@ export function Home({ photos }) {
                 </span>
               </Link>
             );
-          })}
-        </div>
+          }}
+        />
       </section>
       <TreatmentIndex
         photos={photos}
