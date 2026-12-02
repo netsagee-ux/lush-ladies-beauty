@@ -17,3 +17,9 @@ Customers can manage their own bookings in /account. Gift vouchers are requested
 ## Media and content
 
 Gallery entries carry the Facebook source, delivered pixel dimensions and a SHA-256 checksum. Open a photo and choose View full size for the unchanged file. The video loads from Facebook when a visitor plays it. Published opening hours are for enquiries and do not generate appointment slots.
+
+## Checkout and notifications
+
+Set PAYMENT_ENCRYPTION_KEY to a cryptographically random 32-byte base64 key, kept in hosting secrets and backed up privately. Configure CRON_SECRET for the daily reminder job. Rotating the encryption key requires re-encrypting saved credentials first. In the private studio dashboard open Payments and connect Stripe or SumUp. The sample dashboard cannot accept credentials. Processor keys are encrypted using AES-256-GCM before writing to private storage and are never returned to the browser. Payment input fields are hosted by the chosen processor. Each appointment is tied to one provider once checkout starts. Stripe webhooks validate signatures. SumUp callbacks trigger a fresh checkout read from the merchant API. Both verify the currency and amount before recording payment.
+
+Members can update their profile, see upcoming and past appointments, enable browser push alerts, and opt in to new offers. Notifications remain available in their account without device permissions. Offer prices are calculated on the server. The reminder job runs daily at 08:00 UTC; clients can also download appointments with a calendar reminder.

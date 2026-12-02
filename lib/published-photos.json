@@ -1,5 +1,14 @@
 [
   {
+    "src": "/media/studio.jpg",
+    "caption": "The treatment room in Hawkwood, dressed for Christmas",
+    "category": "Studio",
+    "width": 1543,
+    "height": 2057,
+    "source": "https://www.facebook.com/photo.php?fbid=1876910714013595",
+    "sha256": "87b9bb5e2b99c5896749db77176dafec22740ccc05aba033b4f685f356a260c9"
+  },
+  {
     "src": "/media/lash-lift-01.jpg",
     "caption": "A closer look at an LVL lash lift",
     "category": "Lashes",
@@ -27,31 +36,22 @@
     "sha256": "4035d58ca2770cec7e2224401aff40ef971c4b65cc923e66ba0e21e25b32dead"
   },
   {
-    "src": "/media/skin-01.jpg",
-    "caption": "A closer look at a client’s skin in Claire’s treatment room",
-    "category": "Skin",
-    "width": 1536,
-    "height": 2048,
-    "source": "https://www.facebook.com/photo.php?fbid=1637279577976711",
-    "sha256": "72fe4cd5c85cc6350e73302ccacaea239de3389ee9ac0294b00056a817ac1fa7"
+    "src": "/media/lash-aftercare.jpg",
+    "caption": "Claire’s lash lift aftercare notes",
+    "category": "Aftercare",
+    "width": 1440,
+    "height": 1920,
+    "source": "https://www.facebook.com/photo.php?fbid=1655108349527167",
+    "sha256": "f6d10a0e3f685c4e21a3aa148f26dc9b43ced00d18c8ebfa033c8110ec2f548c"
   },
   {
-    "src": "/media/skin-treatment.jpg",
-    "caption": "Microneedling and BioRePeel in the treatment room",
-    "category": "Skin",
-    "width": 1320,
-    "height": 1621,
-    "source": "https://www.facebook.com/photo.php?fbid=1640921154279220",
-    "sha256": "9de1d94e77f9028262f87400742860be3b1325f7e61331b5897bd6cb320ba465"
-  },
-  {
-    "src": "/media/about-claire.jpg",
-    "caption": "Meet Claire Kelly, the therapist behind Lush Ladies Beauty",
-    "category": "Studio",
-    "width": 1170,
-    "height": 1462,
-    "source": "https://www.facebook.com/photo.php?fbid=1637280427976626",
-    "sha256": "753143cf4d6653809521adcfc8a0d5aa53e292bc3da078364da11320ff3b00cc"
+    "src": "/media/reviews.jpg",
+    "caption": "Notes from salon clients",
+    "category": "Reviews",
+    "width": 1080,
+    "height": 1350,
+    "source": "https://www.facebook.com/photo.php?fbid=1641007604270575",
+    "sha256": "fd04719fea1d33882426459ab8fe08376ac47d9e24316aedff13227c1c98381f"
   },
   {
     "src": "/media/kind-words-01.jpg",
@@ -72,33 +72,6 @@
     "sha256": "a7f49aebeb585b8261752fcf2515ede15a02422c2d01bbe43e027c4807c30643"
   },
   {
-    "src": "/media/lash-aftercare.jpg",
-    "caption": "Claire’s lash lift aftercare notes",
-    "category": "Aftercare",
-    "width": 1440,
-    "height": 1920,
-    "source": "https://www.facebook.com/photo.php?fbid=1655108349527167",
-    "sha256": "f6d10a0e3f685c4e21a3aa148f26dc9b43ced00d18c8ebfa033c8110ec2f548c"
-  },
-  {
-    "src": "/media/logo.jpg",
-    "caption": "The Lush Ladies Beauty emblem",
-    "category": "Studio",
-    "width": 1024,
-    "height": 1024,
-    "source": "https://www.facebook.com/photo.php?fbid=1635929018111767",
-    "sha256": "17fcac1d4bd464c6658b3b28b65c675c977c29614ef5277b92bc54cd1f48d065"
-  },
-  {
-    "src": "/media/reviews.jpg",
-    "caption": "Notes from salon clients",
-    "category": "Reviews",
-    "width": 1080,
-    "height": 1350,
-    "source": "https://www.facebook.com/photo.php?fbid=1641007604270575",
-    "sha256": "fd04719fea1d33882426459ab8fe08376ac47d9e24316aedff13227c1c98381f"
-  },
-  {
     "src": "/media/skin-aftercare.jpg",
     "caption": "Claire’s microneedling aftercare guide",
     "category": "Aftercare",
@@ -108,13 +81,13 @@
     "sha256": "8d50c5b5853298e50bbb95b0ebdc62a454319ef021a573709fca0da06364dcac"
   },
   {
-    "src": "/media/studio.jpg",
-    "caption": "The treatment room in Hawkwood, dressed for Christmas",
-    "category": "Studio",
-    "width": 1543,
-    "height": 2057,
-    "source": "https://www.facebook.com/photo.php?fbid=1876910714013595",
-    "sha256": "87b9bb5e2b99c5896749db77176dafec22740ccc05aba033b4f685f356a260c9"
+    "src": "/media/skin-treatment.jpg",
+    "caption": "Microneedling and BioRePeel in the treatment room",
+    "category": "Skin",
+    "width": 1320,
+    "height": 1621,
+    "source": "https://www.facebook.com/photo.php?fbid=1640921154279220",
+    "sha256": "9de1d94e77f9028262f87400742860be3b1325f7e61331b5897bd6cb320ba465"
   },
   {
     "src": "/media/vouchers.jpg",
@@ -133,5 +106,113 @@
     "height": 376,
     "source": "https://www.facebook.com/photo.php?fbid=1637280994643236",
     "sha256": "74a290030fef3f9fd15875c31f0cc2facf4ab4eb1f0f8419ae300225b971567f"
+  },
+  {
+    "src": "/media/about-claire.jpg",
+    "caption": "Meet Claire Kelly, the therapist behind Lush Ladies Beauty",
+    "category": "Studio",
+    "width": 1170,
+    "height": 1462,
+    "source": "https://www.facebook.com/photo.php?fbid=1637280427976626",
+    "sha256": "753143cf4d6653809521adcfc8a0d5aa53e292bc3da078364da11320ff3b00cc"
+  },
+  {
+    "src": "/media/skin-01.jpg",
+    "caption": "A closer look at a client’s skin in Claire’s treatment room",
+    "category": "Skin",
+    "width": 1536,
+    "height": 2048,
+    "source": "https://www.facebook.com/photo.php?fbid=1637279577976711",
+    "sha256": "72fe4cd5c85cc6350e73302ccacaea239de3389ee9ac0294b00056a817ac1fa7"
+  },
+  {
+    "src": "/media/logo.jpg",
+    "caption": "The Lush Ladies Beauty emblem",
+    "category": "Studio",
+    "width": 1024,
+    "height": 1024,
+    "source": "https://www.facebook.com/photo.php?fbid=1635929018111767",
+    "sha256": "17fcac1d4bd464c6658b3b28b65c675c977c29614ef5277b92bc54cd1f48d065"
+  },
+  {
+    "src": "/media/dermaplaning.jpg",
+    "caption": "Dermaplaning as shown in Claire's treatment guide",
+    "category": "Skin",
+    "width": 618,
+    "height": 772,
+    "source": "https://www.facebook.com/photo.php?fbid=1575381194166550",
+    "sha256": "5f65abada6fb50c63c2304055607a728b58cadd06f140baaae221e7cf4e34fa8"
+  },
+  {
+    "src": "/media/skin-facial.jpg",
+    "caption": "A facial treatment illustration shared by Claire",
+    "category": "Skin",
+    "width": 562,
+    "height": 440,
+    "source": "https://www.facebook.com/photo.php?fbid=1292221282482544",
+    "sha256": "20e5258c571e363856cfc7a0ff59d0c3e5033a50647202807853804e800805cb"
+  },
+  {
+    "src": "/media/voucher-display.jpg",
+    "caption": "Salon gift vouchers laid out on the treatment counter",
+    "category": "Gift vouchers",
+    "width": 1170,
+    "height": 1170,
+    "source": "https://www.facebook.com/photo.php?fbid=862814822089861",
+    "sha256": "8366d657d475566ce602f18cf920c8cf9ab202defd480c2a5ab34f73dadc0aa0"
+  },
+  {
+    "src": "/media/brows-01.jpg",
+    "caption": "A close view of a brushed brow",
+    "category": "Brows",
+    "width": 510,
+    "height": 442,
+    "source": "https://www.facebook.com/photo.php?fbid=2149253495373680",
+    "sha256": "8f1f555e31211107a1373955d1c82c01e375d52e7a884ba43129a8c56a9582e8"
+  },
+  {
+    "src": "/media/brows-02.jpg",
+    "caption": "A brow transformation from the salon gallery",
+    "category": "Brows",
+    "width": 540,
+    "height": 960,
+    "source": "https://www.facebook.com/photo.php?fbid=2082516665380697",
+    "sha256": "5cb6c32cb020f2cdf87c90a9af9927df6de88688fbc33c1195c404e924e4b738"
+  },
+  {
+    "src": "/media/brows-arch.jpg",
+    "caption": "A closer look at a brow arch",
+    "category": "Brows",
+    "width": 1280,
+    "height": 1712,
+    "source": "https://www.facebook.com/photo.php?fbid=1932168093748889",
+    "sha256": "72cc9a74815fd8d6f3b803b67c246d91ace03727110d62bf94120e22cbd09604"
+  },
+  {
+    "src": "/media/brows-angled.jpg",
+    "caption": "Angled views of a brow treatment",
+    "category": "Brows",
+    "width": 718,
+    "height": 960,
+    "source": "https://www.facebook.com/photo.php?fbid=1918043765161322",
+    "sha256": "648ffa9744ee0f4b001b6dd0f22471ff012f9df8361edaada67aad9e8e1b1c7c"
+  },
+  {
+    "src": "/media/led-light.jpg",
+    "caption": "The red LED light during a facial",
+    "category": "Skin",
+    "width": 720,
+    "height": 960,
+    "source": "https://www.facebook.com/photo.php?fbid=2113184198980610",
+    "sha256": "995d8f7a4ec5588a480ce715a3a5a59f21d0350bccff486a6732a605c27e7b62"
+  },
+  {
+    "src": "/media/nails-01.jpg",
+    "caption": "A French manicure with a silver glitter accent",
+    "category": "Nails",
+    "width": 960,
+    "height": 960,
+    "source": "https://www.facebook.com/photo.php?fbid=1950391278593237",
+    "sha256": "ff1cd79d571f40c17f24fab5b34e4032c3fc900c3fc8bdc39daab7d0d8defa09"
   }
 ]
