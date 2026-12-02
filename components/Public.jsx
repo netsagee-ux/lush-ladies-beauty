@@ -2,6 +2,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useState, useEffect, useRef } from "react";
+import albumLinks from "../lib/album-links.json";
 import Icon from "./Icon";
 import {
   categories,
@@ -30,7 +31,7 @@ const slides = [
   {
     label: "French nails",
     photo: "/media/nails-01.jpg",
-    alt: "A French manicure with tiny floral details by Claire",
+    alt: "A French manicure with a silver glitter accent by Claire",
     position: "50% 54%",
   },
 ];
@@ -114,10 +115,10 @@ export function Hero() {
         </p>
         <div className="actions">
           <Link className="btn light" href="/book">
-            Book an appointment
+            Book a visit
           </Link>
           <Link className="btn glass" href="/treatments">
-            Explore treatments
+            Treatments
           </Link>
         </div>
       </div>
@@ -686,6 +687,25 @@ export function Gallery({ photos }) {
           See Claire’s full Facebook album
         </a>
       </p>
+      <details className="archive-links">
+        <summary>More photographs from the Facebook album</summary>
+        <div>
+          {Object.entries(albumLinks).map(([category, items]) => (
+            <section key={category}>
+              <h3>{category}</h3>
+              <ul>
+                {items.map((item) => (
+                  <li key={item.source}>
+                    <a href={item.source} target="_blank" rel="noreferrer">
+                      {item.caption}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+      </details>
       <Film />
     </div>
   );

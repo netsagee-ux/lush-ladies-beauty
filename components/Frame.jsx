@@ -1,15 +1,48 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useId } from "react";
 import Icon from "./Icon";
 import { facebook, whatsapp, phone } from "../lib/salon";
 export function Wordmark() {
+  const id = useId();
   return (
-    <span className="studio-mark">
-      <span>Lush Ladies</span>
-      <small>BEAUTY BY CLAIRE KELLY</small>
-    </span>
+    <svg
+      className="original-mark"
+      viewBox="0 0 842 376"
+      role="img"
+      aria-label="Lush Ladies Beauty by Claire Kelly"
+    >
+      <defs>
+        <filter id={id + "-ink"} colorInterpolationFilters="sRGB">
+          <feColorMatrix
+            type="matrix"
+            values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 -4 0 0 3.74"
+          />
+        </filter>
+        <mask
+          id={id + "-mask"}
+          maskUnits="userSpaceOnUse"
+          x="0"
+          y="0"
+          width="842"
+          height="376"
+        >
+          <image
+            href="/media/wordmark.jpg"
+            width="842"
+            height="376"
+            filter={"url(#" + id + "-ink)"}
+          />
+        </mask>
+      </defs>
+      <rect
+        width="842"
+        height="376"
+        fill="currentColor"
+        mask={"url(#" + id + "-mask)"}
+      />
+    </svg>
   );
 }
 export function Header() {

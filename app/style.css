@@ -1910,3 +1910,72 @@ cite {
     transition: none;
   }
 }
+.original-mark {
+  display: block;
+  width: clamp(130px, 11.3vw, 169px);
+  height: auto;
+}
+.header .navbook,
+.hero .btn {
+  white-space: nowrap;
+}
+.header-actions {
+  flex-shrink: 0;
+}
+.archive-links {
+  margin: 1.8rem 0 3rem;
+  border-block: 1px solid var(--line);
+  padding: 1rem 0;
+}
+.archive-links summary {
+  cursor: pointer;
+  font-weight: 500;
+}
+.archive-links > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 1.5rem;
+  padding-top: 1.5rem;
+}
+.archive-links ul {
+  padding-left: 1.1rem;
+}
+.archive-links li {
+  margin: 0.5rem 0;
+}
+.archive-links a {
+  text-decoration: underline;
+  text-underline-offset: 0.2rem;
+}
+@media (max-width: 760px) {
+  .original-mark {
+    width: 118px;
+  }
+  .header .navbook {
+    padding: 0.64rem 0.82rem;
+  }
+  .header-actions > .round {
+    flex-shrink: 0;
+  }
+  .hero .btn {
+    padding: 0.8rem 1.1rem;
+  }
+  .hero .actions {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 370px) {
+  .original-mark {
+    width: 100px;
+  }
+  .header-actions {
+    gap: 0.23rem;
+  }
+  .header .navbook {
+    padding: 0.57rem;
+  }
+  .header-actions > .round {
+    width: 40px;
+    height: 40px;
+  }
+}
