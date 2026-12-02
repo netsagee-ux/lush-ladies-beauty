@@ -11,6 +11,7 @@ import {
 import {
   current,
   authenticate,
+  ownerSetupStatus,
   signout,
   limit,
   cookieName,
@@ -81,6 +82,7 @@ export async function GET(req) {
       const d = ready() ? await getDiary() : freshDiary();
       return reply({ ...expose(d), connected: ready() });
     }
+    if (mode === "ownerSetup") return reply(await ownerSetupStatus());
     const u = await current(req);
     if (mode === "pushKey") {
       requireThat(u, "Please sign in first.", 401);
@@ -136,7 +138,7 @@ export async function POST(req) {
     } catch {
       throw new StudioError("Check the form and try again.");
     }
-    if (["signup", "login", "ownerLogin"].includes(b.action)) {
+    if (["signup", "login", "ownerLogin", "ownerSetup"].includes(b.action)) {
       const { user, token } = await authenticate(req, b),
         out = reply({ user });
       out.cookies.set(cookieName, token, {

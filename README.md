@@ -8,7 +8,7 @@ Use Node 22 or later. Run npm ci and npm run dev for development. Run npm run bu
 
 ## Appointments and studio access
 
-Connect a private Vercel Blob store to the project, set the studio email and a unique strong password in the server environment, and redeploy. The example environment file contains names only. Customer sign-up cannot grant administrator access. The sample at /dashboard/preview is independent of customer records and never writes to the production diary.
+Connect a private Vercel Blob store and deploy. Visit /dashboard to initialise studio/owner-setup.json inside that private store. The project owner can download the file in Vercel, enter its one-time setupCode in /dashboard and choose the studio email and password. The server consumes the code when it creates the owner account. Alternatively set the studio-only credentials in hosting secrets before first use. The example environment file contains names only. Customer sign-up cannot grant administrator access. The sample at /dashboard/preview is independent of customer records and never writes to the production diary.
 
 In /dashboard set a treatment’s price and duration, then release the first available appointment. Allow for existing bookings, breaks and holidays when selecting a time. The website shows only the released slots. Private storage uses conditional writes and retries a booking against the latest diary to avoid double booking.
 

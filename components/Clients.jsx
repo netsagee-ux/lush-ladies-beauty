@@ -19,6 +19,20 @@ export function AccessForm({ kind = "login", next = "/account", onSuccess }) {
   const [mode, change] = useState(kind),
     [busy, setBusy] = useState(false),
     [error, setError] = useState("");
+  const owner = kind === "ownerLogin";
+  useEffect(() => {
+    if (!owner) return;
+    let alive = true;
+    fetch("/api/studio?view=ownerSetup", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((d) => {
+        if (alive && d.setup) change("ownerSetup");
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [owner]);
   async function submit(e) {
     e.preventDefault();
     setBusy(true);
@@ -39,13 +53,15 @@ export function AccessForm({ kind = "login", next = "/account", onSuccess }) {
   return (
     <div className="panel">
       <h2>
-        {mode === "ownerLogin"
-          ? "Studio sign in"
-          : mode === "signup"
-            ? "Create an account"
-            : "Welcome back"}
+        {mode === "ownerSetup"
+          ? "Set up studio access"
+          : mode === "ownerLogin"
+            ? "Studio sign in"
+            : mode === "signup"
+              ? "Create an account"
+              : "Welcome back"}
       </h2>
-      {mode !== "ownerLogin" && (
+      {!owner && (
         <div className="switches">
           <button
             className={mode === "login" ? "selected" : ""}
@@ -68,6 +84,26 @@ export function AccessForm({ kind = "login", next = "/account", onSuccess }) {
         </div>
       )}
       <form onSubmit={submit} className="stack">
+        {mode === "ownerSetup" && (
+          <>
+            <p>
+              Open the project’s private diary store in Vercel and download
+              studio/owner-setup.json. Enter its setup code below, then choose
+              your studio email and password.
+            </p>
+            <label>
+              Private setup code
+              <input
+                name="setupCode"
+                type="password"
+                autoComplete="off"
+                maxLength="100"
+                required
+              />
+            </label>
+          </>
+        )}
+
         {mode === "signup" && (
           <label>
             Your name
@@ -90,7 +126,9 @@ export function AccessForm({ kind = "login", next = "/account", onSuccess }) {
             name="password"
             type="password"
             autoComplete={
-              mode === "signup" ? "new-password" : "current-password"
+              mode === "signup" || mode === "ownerSetup"
+                ? "new-password"
+                : "current-password"
             }
             minLength={10}
             maxLength={160}
@@ -102,12 +140,14 @@ export function AccessForm({ kind = "login", next = "/account", onSuccess }) {
         <button className="btn dark" disabled={busy}>
           {busy
             ? "Please wait"
-            : mode === "signup"
-              ? "Create account"
-              : "Sign in"}
+            : mode === "ownerSetup"
+              ? "Set up studio access"
+              : mode === "signup"
+                ? "Create account"
+                : "Sign in"}
         </button>
       </form>
-      {mode !== "ownerLogin" && (
+      {!owner && (
         <p>
           <a
             className="textlink"

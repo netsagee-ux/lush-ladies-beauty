@@ -16,16 +16,16 @@ import {
 import { useData } from "./useStudio";
 const slides = [
   {
-    label: "Skin treatments",
-    photo: "/media/dermaplaning.jpg",
-    alt: "A dermaplaning treatment from Claire’s studio album",
-    position: "50% 48%",
-  },
-  {
     label: "LVL lashes",
     photo: "/media/lash-lift-01.jpg",
     alt: "An LVL lash lift photographed by Claire",
     position: "50% 45%",
+  },
+  {
+    label: "Skin treatments",
+    photo: "/media/dermaplaning.jpg",
+    alt: "A dermaplaning treatment from Claire’s studio album",
+    position: "50% 48%",
   },
   {
     label: "French nails",
