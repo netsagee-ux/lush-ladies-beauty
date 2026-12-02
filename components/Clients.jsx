@@ -230,7 +230,7 @@ export function Booking({ initial = "", repeatId = "", initialOffer = "" }) {
     }
   }
   return (
-    <div className="wrap section">
+    <div className="wrap section booking-page">
       <Intro
         kicker="THE BOOKING DIARY"
         title={repeatId ? "Move your appointment" : "Book an appointment"}
@@ -285,6 +285,20 @@ export function Booking({ initial = "", repeatId = "", initialOffer = "" }) {
               {step === 1 ? (
                 <>
                   <h2>Choose a treatment</h2>
+                  {sv.some((s) => s.price == null) && (
+                    <p>
+                      If a price isn’t listed,{" "}
+                      <a
+                        className="textlink"
+                        href={whatsapp(
+                          "Hi Claire, could I ask about a treatment price?",
+                        )}
+                      >
+                        ask Claire
+                      </a>{" "}
+                      before booking.
+                    </p>
+                  )}
                   <label className="stack">
                     Search treatments
                     <input
@@ -317,10 +331,16 @@ export function Booking({ initial = "", repeatId = "", initialOffer = "" }) {
                         <button key={s.id} onClick={() => select(s.id)}>
                           <span>
                             <strong>{s.name}</strong>
-                            <small>
-                              {s.minutes ? s.minutes + " minutes · " : ""}
-                              {money(s.price)}
-                            </small>
+                            {(s.minutes || s.price != null) && (
+                              <small>
+                                {[
+                                  s.minutes ? s.minutes + " minutes" : null,
+                                  s.price != null ? money(s.price) : null,
+                                ]
+                                  .filter(Boolean)
+                                  .join(" · ")}
+                              </small>
+                            )}
                           </span>
                           <Icon name="next" />
                         </button>
