@@ -345,9 +345,8 @@ export function Booking({ initial = "", repeatId = "", initialOffer = "" }) {
                       <h3>Ask Claire for a time</h3>
                       <p>
                         There are no online times listed for{" "}
-                        {service?.name?.toLowerCase() || "this treatment"}. Send
-                        Claire the days that suit you and she can check her
-                        diary.
+                        {service?.name || "this treatment"}. Send Claire the
+                        days that suit you and she can check her diary.
                       </p>
                       <a
                         className="btn dark"

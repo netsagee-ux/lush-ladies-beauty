@@ -1979,3 +1979,9 @@ cite {
     height: 40px;
   }
 }
+@media (max-width: 420px) {
+  .index-heading {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+}
