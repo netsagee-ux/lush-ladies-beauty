@@ -2183,3 +2183,21 @@ cite {
     padding-inline: 0.55rem;
   }
 }
+
+.claire-portrait {
+  position: relative;
+  float: right;
+  overflow: hidden;
+  width: clamp(4rem, 8vw, 6rem);
+  aspect-ratio: 476 / 459;
+  margin: 0 0 0.9rem 1rem;
+  border-radius: var(--radius);
+}
+.claire-portrait img {
+  position: absolute;
+  width: 245.8%;
+  max-width: none;
+  height: auto;
+  left: -70.17%;
+  top: -73.86%;
+}

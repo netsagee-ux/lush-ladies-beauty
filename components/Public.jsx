@@ -17,22 +17,22 @@ import {
 import { useData } from "./useStudio";
 const slides = [
   {
-    label: "Lash lift and tint",
-    photo: "/media/lash-lift-03.jpg",
-    alt: "A client’s finished lash lift and tint at Claire’s studio",
-    position: "52% 38%",
-  },
-  {
-    label: "Brow appointment",
-    photo: "/media/brows-angled.jpg",
-    alt: "Two angles of a brow treatment from Claire’s album",
+    label: "LVL lashes",
+    photo: "/media/lash-lift-01.jpg",
+    alt: "An LVL lash lift photographed by Claire",
     position: "50% 45%",
   },
   {
-    label: "Skin appointment",
-    photo: "/media/skin-01.jpg",
-    alt: "A close look at a client’s skin in Claire’s treatment room",
-    position: "52% 47%",
+    label: "Skin treatments",
+    photo: "/media/dermaplaning.jpg",
+    alt: "A dermaplaning treatment from Claire’s studio album",
+    position: "50% 48%",
+  },
+  {
+    label: "French nails",
+    photo: "/media/nails-01.jpg",
+    alt: "A French manicure with a silver glitter accent by Claire",
+    position: "50% 54%",
   },
 ];
 const workSamples = [
@@ -113,27 +113,32 @@ export function Hero() {
         <Photo
           src={s.photo}
           alt={s.alt}
-          sizes="(max-width: 760px) 100vw, 51vw"
+          sizes="100vw"
           priority={index === 0}
           position={s.position}
         />
       </div>
       <div className="scrim" />
+      <div className="glow glowone" />
+      <div className="glow glowtwo" />
       <div className="hero-inner">
-        <p className="studio-location">Hawkwood, East Kilbride</p>
+        <div className="place">
+          <span>Hawkwood</span>
+          <span>East Kilbride</span>
+        </div>
         <h1>
-          Beauty by <em>Claire Kelly.</em>
+          LUSH LADIES<span className="sr-only"> Beauty</span>
         </h1>
-        <p className="welcome-line">
-          I do lashes, brows, nails, waxing and facials here in Hawkwood. Book a
-          time online or drop me a message if that’s easier.
+        <p>
+          I’m Claire Kelly. I do lashes, brows, nails, waxing and facials here
+          in Hawkwood. Book a time online or drop me a message if that’s easier.
         </p>
         <div className="actions">
           <Link className="btn light" href="/book">
             Book a visit
           </Link>
           <a
-            className="claire-message"
+            className="btn glass"
             href={whatsapp("Hi Claire, could I book an appointment?")}
           >
             Message Claire
@@ -174,9 +179,9 @@ function Matches({ photos, group }) {
 }
 function imageFor(slug, photos) {
   const known = {
-    skin: "/media/skin-treatment.jpg",
+    skin: "/media/skin-01.jpg",
     brows: "/media/brows-01.jpg",
-    lashes: "/media/lash-lift-01.jpg",
+    lashes: "/media/lash-lift-02.jpg",
     nails: "/media/nails-01.jpg",
     waxing: Matches({ photos, group: "waxing" }),
   };
@@ -292,7 +297,7 @@ function Card({ c, photos }) {
     </Link>
   );
 }
-export function GalleryGrid({ photos }) {
+export function GalleryGrid({ photos, limit }) {
   const { data } = useData(),
     all = [...photos, ...(data?.gallery || [])],
     filters = ["All", ...new Set(all.map((x) => x.category))],
@@ -303,25 +308,31 @@ export function GalleryGrid({ photos }) {
     if (active !== null && !dlg.current.open) dlg.current.showModal();
     else if (active === null && dlg.current.open) dlg.current.close();
   }, [active]);
-  const picked = all.filter((x) => filter === "All" || x.category === filter);
+  const picked = limit
+    ? ["Brows", "Lashes", "Nails"]
+        .map((category) => all.find((photo) => photo.category === category))
+        .filter(Boolean)
+    : all.filter((x) => filter === "All" || x.category === filter);
   const item = picked[active];
   return (
     <>
-      <div className="filterbar">
-        {filters.map((f) => (
-          <button
-            className={"pill " + (filter === f ? "selected" : "")}
-            key={f}
-            onClick={() => {
-              select(null);
-              setFilter(f);
-            }}
-          >
-            {f}
-          </button>
-        ))}
-      </div>
-      <div className="gallerygrid">
+      {!limit && (
+        <div className="filterbar">
+          {filters.map((f) => (
+            <button
+              className={"pill " + (filter === f ? "selected" : "")}
+              key={f}
+              onClick={() => {
+                select(null);
+                setFilter(f);
+              }}
+            >
+              {f}
+            </button>
+          ))}
+        </div>
+      )}
+      <div className={"gallerygrid " + (limit ? "short" : "")}>
         {picked.map((p, i) => (
           <button className="gallerytile" key={p.src} onClick={() => select(i)}>
             <span className="tilephoto">
@@ -418,7 +429,8 @@ function TreatmentIndex({ photos, services }) {
       <div className="wrap">
         <div className="index-heading">
           <div>
-            <h2 id="menu-heading">The treatment menu</h2>
+            <span className="eyebrow">The treatment menu</span>
+            <h2 id="menu-heading">SERVICES</h2>
           </div>
           <Link href="/book" className="btn light">
             Book online <Icon name="arrow" size={17} />
@@ -494,48 +506,43 @@ export function Home({ photos }) {
       <Hero />
       {data?.banner && <p className="announce">{data.banner}</p>}
       <TreatmentRail moving />
-      <section
-        className="claire-letter wrap"
-        aria-labelledby="claire-letter-title"
-      >
-        <figure className="therapist-print">
-          <div className="portrait-window">
-            <img
-              src="/media/about-claire.jpg"
-              alt="Claire Kelly"
-              loading="lazy"
-              width="1170"
-              height="1462"
-            />
-          </div>
-          <figcaption>Claire Kelly, Lush Ladies Beauty</figcaption>
-        </figure>
-        <div className="letter-copy">
-          <h2 id="claire-letter-title">
-            From mobile visits <em>to Hawkwood.</em>
+      <section className="studio-edit wrap">
+        <div className="edit-text">
+          <span className="eyebrow">Skin at Lush Ladies</span>
+          <h2>
+            A facial with
+            <br />
+            Claire.
           </h2>
           <p>
-            I qualified in 2004 and started out doing beauty treatments in
-            clients’ homes. A hotel spa and a few salons across South
-            Lanarkshire later, I opened my own treatment room in Hawkwood.
+            Some visits start with a peel, others with a conversation. Tell me
+            how your skin has been feeling and we can work out where to start.
           </p>
-          <p>
-            If it’s your first appointment and you’re unsure what to book, send
-            me a message. Let me know what you have in mind.
-          </p>
-          <Link href="/about" className="textlink">
-            Meet Claire
-          </Link>
+          <div className="actions">
+            <Link href="/treatments/skin" className="btn dark">
+              Explore skin treatments <Icon name="arrow" size={17} />
+            </Link>
+            <a
+              className="textlink"
+              href={whatsapp("Hi Claire, could I ask about booking a facial?")}
+            >
+              Ask Claire
+            </a>
+          </div>
         </div>
+        <figure className="edit-photo">
+          <Photo
+            src="/media/skin-treatment.jpg"
+            alt="A facial in progress in Claire’s treatment room"
+            position="50% 42%"
+          />
+          <figcaption>Inside the treatment room</figcaption>
+        </figure>
       </section>
       <section className="discovery wrap">
-        <header className="album-heading">
-          <h2>
-            From my <em>treatment room.</em>
-          </h2>
-          <Link className="textlink" href="/gallery">
-            Open the photo album
-          </Link>
+        <header>
+          <span className="eyebrow">At the studio</span>
+          <h2>Find your treatment</h2>
         </header>
         <MotionStrip
           variant="photo-strip"
@@ -552,14 +559,15 @@ export function Home({ photos }) {
               <span className="discovery-photo">
                 <Photo
                   src={item.src}
-                  alt=""
+                  alt={item.caption}
                   sizes="(max-width: 640px) 70vw, 30vw"
                 />
               </span>
-              <span className="photo-description">
-                <strong>{item.title}</strong>
-                <span>{item.caption}</span>
+              <span className="discovery-title">
+                {item.title}
+                <Icon name="arrow" />
               </span>
+              <small>{item.caption}</small>
             </Link>
           )}
         />
@@ -568,27 +576,17 @@ export function Home({ photos }) {
         photos={photos}
         services={data?.services || initialServices}
       />
-      <section className="studio-review wrap" aria-label="Client feedback">
-        <div className="review-label">After a brow appointment</div>
-        <blockquote>
-          “Visited Claire for the first time tonight for henna brows &amp; I
-          absolutely love them!!”
-        </blockquote>
-        <a
-          className="textlink"
-          href={
-            photos.find((p) => p.src === "/media/kind-words-01.jpg")?.source ||
-            facebook + "reviews/"
-          }
-        >
-          Read the original review
-        </a>
-        {data?.reviews?.slice(-2).map((r) => (
-          <figure className="published-review" key={r.id}>
-            <blockquote>{r.text}</blockquote>
-            <figcaption>{r.name}</figcaption>
-          </figure>
-        ))}
+      <section className="work-edit wrap">
+        <div className="sectionhead">
+          <div>
+            <span className="eyebrow">Photographed by Claire</span>
+            <h2>Studio gallery</h2>
+          </div>
+          <Link className="textlink" href="/gallery">
+            View gallery
+          </Link>
+        </div>
+        <GalleryGrid photos={photos} limit={3} />
       </section>
       <section className="voucher-edit">
         <div className="wrap">
@@ -599,8 +597,11 @@ export function Home({ photos }) {
             />
           </figure>
           <div>
+            <span className="eyebrow">Gift vouchers</span>
             <h2>
-              A voucher <em>from the studio.</em>
+              Something
+              <br />
+              just for them.
             </h2>
             <p>
               Message me with the amount you’d like on your gift voucher and
@@ -612,10 +613,57 @@ export function Home({ photos }) {
           </div>
         </div>
       </section>
+      <section className="wrap visit-edit">
+        <div>
+          <div className="claire-portrait">
+            <img
+              src="/media/about-claire.jpg"
+              width="1170"
+              height="1462"
+              alt="Claire Kelly"
+              loading="lazy"
+            />
+          </div>
+          <span className="eyebrow">Your therapist</span>
+          <h2>Meet Claire</h2>
+          <p>
+            I qualified in 2004 and started out doing beauty treatments in
+            clients’ homes. A hotel spa and a few salons across South
+            Lanarkshire later, I opened my own treatment room in Hawkwood.
+          </p>
+          <Link href="/about" className="textlink">
+            More about Claire
+          </Link>
+        </div>
+        <div>
+          <span className="eyebrow">From my clients</span>
+          <h2>Kind words</h2>
+          <blockquote>
+            “Visited Claire for the first time tonight for henna brows &amp; I
+            absolutely love them!!”
+          </blockquote>
+          {data?.reviews?.slice(-2).map((r) => (
+            <blockquote key={r.id}>
+              {r.text}
+              <cite>{r.name}</cite>
+            </blockquote>
+          ))}
+          <a
+            className="textlink"
+            href={
+              photos.find((p) => p.src === "/media/kind-words-01.jpg")
+                ?.source || facebook + "reviews/"
+            }
+          >
+            Read the original review
+          </a>
+        </div>
+      </section>
       <section className="faq-edit">
         <div className="wrap">
           <div>
-            <h2>Before you come in</h2>
+            <span className="eyebrow">Before your visit</span>
+            <h2>Common questions</h2>
             <Link className="textlink" href="/contact">
               Get in touch
             </Link>
@@ -735,8 +783,8 @@ function Film() {
 }
 export function Gallery({ photos }) {
   return (
-    <div className="wrap section album-page">
-      <Intro title="The studio photo album">
+    <div className="wrap section">
+      <Intro kicker="THE STUDIO GALLERY" title="The studio photo album">
         Lash lifts, brow appointments and afternoons in the treatment room. Pick
         a treatment to see the photos, or open one for a closer look.
       </Intro>
@@ -774,7 +822,7 @@ export function About() {
     <div className="wrap section">
       <div className="split story">
         <div>
-          <Intro title="I’m Claire Kelly.">
+          <Intro kicker="MEET YOUR THERAPIST" title="I’m Claire Kelly.">
             I trained at college and qualified as a beauty therapist in 2004.
             Lush Ladies began as a mobile salon, so my first treatment rooms
             were my clients’ own homes.
@@ -789,18 +837,17 @@ export function About() {
           </a>
         </div>
         <a
-          className="claire-source"
+          className="storyphoto"
           href="/media/about-claire.jpg"
           target="_blank"
           rel="noreferrer"
+          aria-label="Open Claire’s original introduction"
         >
-          <img
+          <Photo
             src="/media/about-claire.jpg"
-            width="1170"
-            height="1462"
             alt="Claire’s original introduction, with her portrait and the story of Lush Ladies Beauty"
+            position="center"
           />
-          <span>Open my original introduction</span>
         </a>
       </div>
     </div>

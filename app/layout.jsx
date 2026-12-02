@@ -3,10 +3,7 @@ import "@fontsource/inter/latin-500.css";
 import "@fontsource/poppins/latin-500.css";
 import "@fontsource/poppins/latin-600.css";
 import "@fontsource/poppins/latin-700.css";
-import "@fontsource/baskervville/latin-400.css";
-import "@fontsource/baskervville/latin-400-italic.css";
 import "./style.css";
-import "./studio.css";
 import { Header, Footer } from "../components/Frame";
 export const metadata = {
   title: {
