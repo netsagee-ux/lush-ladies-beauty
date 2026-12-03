@@ -9,7 +9,7 @@ export function Wordmark() {
   return (
     <svg
       className="original-mark"
-      viewBox="0 0 842 376"
+      viewBox="35 11 767 321"
       role="img"
       aria-label="Lush Ladies Beauty by Claire Kelly"
     >
@@ -47,7 +47,6 @@ export function Wordmark() {
 }
 export function Header() {
   const path = usePathname(),
-    home = path === "/",
     [open, setOpen] = useState(false),
     dialog = useRef(null);
   useEffect(() => {
@@ -67,11 +66,16 @@ export function Header() {
   ];
   return (
     <>
-      <header className={"header " + (home ? "over" : "solid")}>
+      <header className="header solid">
         <div className="header-inner">
           <Link href="/" aria-label="Lush Ladies Beauty home">
             <Wordmark />
           </Link>
+          <nav className="desktop-nav" aria-label="Studio navigation">
+            <Link href="/treatments">Treatments</Link>
+            <Link href="/gallery">Gallery</Link>
+            <Link href="/about">Meet Claire</Link>
+          </nav>
           <div className="header-actions">
             <Link className="navbook" href="/book">
               Book online <Icon name="arrow" size={15} />
@@ -83,6 +87,8 @@ export function Header() {
               className="round"
               onClick={() => setOpen(true)}
               aria-label="Open menu"
+              aria-expanded={open}
+              aria-controls="studio-navigation"
             >
               <Icon name="menu" />
             </button>
@@ -90,7 +96,9 @@ export function Header() {
         </div>
       </header>
       <dialog
+        id="studio-navigation"
         className="navdialog"
+        aria-label="Studio menu"
         ref={dialog}
         onClose={() => setOpen(false)}
         onClick={(e) => {

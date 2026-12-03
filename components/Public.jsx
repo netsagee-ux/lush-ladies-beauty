@@ -83,93 +83,68 @@ function Photo({
   );
 }
 export function Hero() {
-  const [index, setIndex] = useState(0),
-    [paused, setPaused] = useState(true),
-    [motion, setMotion] = useState(false);
+  const [active, setActive] = useState(0);
   useEffect(() => {
-    const m = matchMedia("(prefers-reduced-motion: reduce)");
-    const sync = () => {
-      setMotion(!m.matches);
-      setPaused(m.matches);
-    };
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let timer;
+    function sync() {
+      window.clearInterval(timer);
+      if (preference.matches) setActive(0);
+      if (!preference.matches && !document.hidden) {
+        timer = window.setInterval(
+          () => setActive((i) => (i + 1) % slides.length),
+          8000,
+        );
+      }
+    }
     sync();
-    m.addEventListener("change", sync);
-    return () => m.removeEventListener("change", sync);
+    preference.addEventListener("change", sync);
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      window.clearInterval(timer);
+      preference.removeEventListener("change", sync);
+      document.removeEventListener("visibilitychange", sync);
+    };
   }, []);
-  useEffect(() => {
-    if (paused || !motion) return;
-    const id = setInterval(() => {
-      if (!document.hidden) setIndex((i) => (i + 1) % slides.length);
-    }, 8000);
-    return () => clearInterval(id);
-  }, [paused, motion]);
-  const s = slides[index];
   return (
-    <section
-      className={"hero " + (paused ? "still" : "moving")}
-      aria-label="Lush Ladies Beauty"
-    >
-      <div className="hero-photo" key={s.photo}>
-        <Photo
-          src={s.photo}
-          alt={s.alt}
-          sizes="100vw"
-          priority={index === 0}
-          position={s.position}
-        />
+    <section className="studio-hero" aria-labelledby="studio-title">
+      <div className="hero-images">
+        {slides.map((slide, i) => (
+          <div
+            key={slide.photo}
+            className="hero-slide"
+            data-visible={active === i}
+            aria-hidden={active !== i}
+          >
+            <Photo
+              src={slide.photo}
+              alt={slide.alt}
+              position={slide.position}
+              sizes="(max-width: 760px) 100vw, 57vw"
+              priority={i === 0}
+            />
+          </div>
+        ))}
       </div>
-      <div className="scrim" />
-      <div className="glow glowone" />
-      <div className="glow glowtwo" />
-      <div className="hero-inner">
-        <div className="place">
-          <span>Hawkwood</span>
-          <span>East Kilbride</span>
-        </div>
-        <h1>
-          LUSH LADIES<span className="sr-only"> Beauty</span>
+      <div className="hero-copy">
+        <h1 id="studio-title">
+          Beauty with <em>Claire Kelly.</em>
         </h1>
         <p>
-          I’m Claire Kelly. I do lashes, brows, nails, waxing and facials here
-          in Hawkwood. Book a time online or drop me a message if that’s easier.
+          Lashes, brows, nails, waxing and skin treatments at my studio in
+          Hawkwood, East Kilbride.
         </p>
         <div className="actions">
-          <Link className="btn light" href="/book">
+          <Link className="btn dark" href="/book">
             Book a visit
           </Link>
           <a
-            className="btn glass"
+            className="hero-message"
             href={whatsapp("Hi Claire, could I book an appointment?")}
           >
-            Message Claire
+            Message Claire <Icon name="arrow" size={13} />
           </a>
         </div>
-      </div>
-      <div className="slide-controls">
-        <span className="frame-caption">{s.label}</span>
-        <div className="dots">
-          {slides.map((v, i) => (
-            <button
-              key={v.label}
-              className={i === index ? "on" : ""}
-              aria-label={"Show " + v.label}
-              aria-pressed={index === i}
-              onClick={() => setIndex(i)}
-            >
-              <span />
-            </button>
-          ))}
-        </div>
-        <button
-          className="round"
-          aria-label={paused ? "Play slideshow" : "Pause slideshow"}
-          onClick={() => {
-            if (paused) setMotion(true);
-            setPaused(!paused);
-          }}
-        >
-          <Icon name={paused ? "play" : "pause"} size={16} />
-        </button>
       </div>
     </section>
   );
@@ -208,9 +183,8 @@ const treatmentLinks = [
 ];
 
 function MotionStrip({ variant, label, items, renderLink }) {
-  const [paused, setPaused] = useState(false);
   return (
-    <div className={"motion-strip " + variant} data-paused={paused}>
+    <div className={"motion-strip " + variant} role="group" aria-label={label}>
       <div className="motion-window">
         <div className="motion-track">
           {[false, true].map((duplicate) => (
@@ -224,14 +198,6 @@ function MotionStrip({ variant, label, items, renderLink }) {
           ))}
         </div>
       </div>
-      <button
-        type="button"
-        className="motion-control"
-        aria-label={(paused ? "Play " : "Pause ") + label}
-        onClick={() => setPaused((value) => !value)}
-      >
-        <Icon name={paused ? "play" : "pause"} size={15} />
-      </button>
     </div>
   );
 }
@@ -309,8 +275,11 @@ export function GalleryGrid({ photos, limit }) {
     else if (active === null && dlg.current.open) dlg.current.close();
   }, [active]);
   const picked = limit
-    ? ["Brows", "Lashes", "Nails"]
-        .map((category) => all.find((photo) => photo.category === category))
+    ? ["brows-01.jpg", "lash-lift-01.jpg", "nails-01.jpg", "skin-01.jpg"]
+        .slice(0, limit)
+        .map((filename) =>
+          all.find((photo) => photo.src === "/media/" + filename),
+        )
         .filter(Boolean)
     : all.filter((x) => filter === "All" || x.category === filter);
   const item = picked[active];
@@ -430,7 +399,7 @@ function TreatmentIndex({ photos, services }) {
         <div className="index-heading">
           <div>
             <span className="eyebrow">The treatment menu</span>
-            <h2 id="menu-heading">SERVICES</h2>
+            <h2 id="menu-heading">Services</h2>
           </div>
           <Link href="/book" className="btn light">
             Book online <Icon name="arrow" size={17} />
@@ -508,12 +477,8 @@ export function Home({ photos }) {
       <TreatmentRail moving />
       <section className="studio-edit wrap">
         <div className="edit-text">
-          <span className="eyebrow">Skin at Lush Ladies</span>
-          <h2>
-            A facial with
-            <br />
-            Claire.
-          </h2>
+          <span className="eyebrow">Skin treatments</span>
+          <h2>A facial with Claire.</h2>
           <p>
             Some visits start with a peel, others with a conversation. Tell me
             how your skin has been feeling and we can work out where to start.
@@ -532,11 +497,10 @@ export function Home({ photos }) {
         </div>
         <figure className="edit-photo">
           <Photo
-            src="/media/skin-treatment.jpg"
-            alt="A facial in progress in Claire’s treatment room"
+            src="/media/dermaplaning.jpg"
+            alt="A close view of a dermaplaning treatment"
             position="50% 42%"
           />
-          <figcaption>Inside the treatment room</figcaption>
         </figure>
       </section>
       <section className="discovery wrap">
@@ -586,23 +550,19 @@ export function Home({ photos }) {
             View gallery
           </Link>
         </div>
-        <GalleryGrid photos={photos} limit={3} />
+        <GalleryGrid photos={photos} limit={4} />
       </section>
       <section className="voucher-edit">
         <div className="wrap">
           <figure>
             <Photo
-              src="/media/voucher-display.jpg"
-              alt="Claire’s printed Lush Ladies Beauty gift vouchers"
+              src="/media/gift-voucher-still-life.webp"
+              alt="A blush Lush Ladies Beauty gift voucher with an ivory envelope"
             />
           </figure>
           <div>
             <span className="eyebrow">Gift vouchers</span>
-            <h2>
-              Something
-              <br />
-              just for them.
-            </h2>
+            <h2>A gift of their choice.</h2>
             <p>
               Message me with the amount you’d like on your gift voucher and
               we’ll find a time for you to collect it from the studio.
