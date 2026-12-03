@@ -106,43 +106,39 @@ export function Hero() {
       document.removeEventListener("visibilitychange", sync);
     };
   }, []);
+  const slide = slides[active];
   return (
-    <section className="studio-hero" aria-labelledby="studio-title">
-      <div className="hero-images">
-        {slides.map((slide, i) => (
-          <div
-            key={slide.photo}
-            className="hero-slide"
-            data-visible={active === i}
-            aria-hidden={active !== i}
-          >
-            <Photo
-              src={slide.photo}
-              alt={slide.alt}
-              position={slide.position}
-              sizes="(max-width: 760px) 100vw, 57vw"
-              priority={i === 0}
-            />
-          </div>
-        ))}
+    <section className="hero moving" aria-label="Lush Ladies Beauty">
+      <div className="hero-photo" key={slide.photo}>
+        <Photo
+          src={slide.photo}
+          alt={slide.alt}
+          sizes="100vw"
+          priority={active === 0}
+          position={slide.position}
+        />
       </div>
-      <div className="hero-copy">
-        <h1 id="studio-title">
-          Beauty with <em>Claire Kelly.</em>
+      <div className="scrim" />
+      <div className="glow glowone" />
+      <div className="glow glowtwo" />
+      <div className="hero-inner">
+        <div className="place">Hawkwood, East Kilbride</div>
+        <h1>
+          LUSH LADIES<span className="sr-only"> Beauty</span>
         </h1>
         <p>
-          Lashes, brows, nails, waxing and skin treatments at my studio in
-          Hawkwood, East Kilbride.
+          I’m Claire Kelly. I do lashes, brows, nails, waxing and facials here
+          in Hawkwood. Book a time online or drop me a message if that’s easier.
         </p>
         <div className="actions">
-          <Link className="btn dark" href="/book">
+          <Link className="btn light" href="/book">
             Book a visit
           </Link>
           <a
-            className="hero-message"
+            className="btn glass"
             href={whatsapp("Hi Claire, could I book an appointment?")}
           >
-            Message Claire <Icon name="arrow" size={13} />
+            Message Claire
           </a>
         </div>
       </div>
@@ -275,11 +271,8 @@ export function GalleryGrid({ photos, limit }) {
     else if (active === null && dlg.current.open) dlg.current.close();
   }, [active]);
   const picked = limit
-    ? ["brows-01.jpg", "lash-lift-01.jpg", "nails-01.jpg", "skin-01.jpg"]
-        .slice(0, limit)
-        .map((filename) =>
-          all.find((photo) => photo.src === "/media/" + filename),
-        )
+    ? ["Brows", "Lashes", "Nails"]
+        .map((category) => all.find((photo) => photo.category === category))
         .filter(Boolean)
     : all.filter((x) => filter === "All" || x.category === filter);
   const item = picked[active];
@@ -399,7 +392,7 @@ function TreatmentIndex({ photos, services }) {
         <div className="index-heading">
           <div>
             <span className="eyebrow">The treatment menu</span>
-            <h2 id="menu-heading">Services</h2>
+            <h2 id="menu-heading">SERVICES</h2>
           </div>
           <Link href="/book" className="btn light">
             Book online <Icon name="arrow" size={17} />
@@ -477,8 +470,12 @@ export function Home({ photos }) {
       <TreatmentRail moving />
       <section className="studio-edit wrap">
         <div className="edit-text">
-          <span className="eyebrow">Skin treatments</span>
-          <h2>A facial with Claire.</h2>
+          <span className="eyebrow">Skin at Lush Ladies</span>
+          <h2>
+            A facial with
+            <br />
+            Claire.
+          </h2>
           <p>
             Some visits start with a peel, others with a conversation. Tell me
             how your skin has been feeling and we can work out where to start.
@@ -550,7 +547,7 @@ export function Home({ photos }) {
             View gallery
           </Link>
         </div>
-        <GalleryGrid photos={photos} limit={4} />
+        <GalleryGrid photos={photos} limit={3} />
       </section>
       <section className="voucher-edit">
         <div className="wrap">
@@ -562,7 +559,11 @@ export function Home({ photos }) {
           </figure>
           <div>
             <span className="eyebrow">Gift vouchers</span>
-            <h2>A gift of their choice.</h2>
+            <h2>
+              Something
+              <br />
+              just for them.
+            </h2>
             <p>
               Message me with the amount you’d like on your gift voucher and
               we’ll find a time for you to collect it from the studio.

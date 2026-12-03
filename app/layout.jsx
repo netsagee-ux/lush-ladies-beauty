@@ -3,8 +3,6 @@ import "@fontsource/inter/latin-500.css";
 import "@fontsource/poppins/latin-500.css";
 import "@fontsource/poppins/latin-600.css";
 import "@fontsource/poppins/latin-700.css";
-import "@fontsource/baskervville/latin-400.css";
-import "@fontsource/baskervville/latin-400-italic.css";
 import "./style.css";
 import { Header, Footer } from "../components/Frame";
 export const metadata = {
@@ -18,7 +16,7 @@ export const metadata = {
 export const viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#faf7f2",
+  themeColor: "#f6f1e8",
 };
 export default function Layout({ children }) {
   return (

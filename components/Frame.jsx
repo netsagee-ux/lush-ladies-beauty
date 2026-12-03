@@ -47,6 +47,7 @@ export function Wordmark() {
 }
 export function Header() {
   const path = usePathname(),
+    home = path === "/",
     [open, setOpen] = useState(false),
     dialog = useRef(null);
   useEffect(() => {
@@ -66,16 +67,11 @@ export function Header() {
   ];
   return (
     <>
-      <header className="header solid">
+      <header className={"header " + (home ? "over" : "solid")}>
         <div className="header-inner">
           <Link href="/" aria-label="Lush Ladies Beauty home">
             <Wordmark />
           </Link>
-          <nav className="desktop-nav" aria-label="Studio navigation">
-            <Link href="/treatments">Treatments</Link>
-            <Link href="/gallery">Gallery</Link>
-            <Link href="/about">Meet Claire</Link>
-          </nav>
           <div className="header-actions">
             <Link className="navbook" href="/book">
               Book online <Icon name="arrow" size={15} />
@@ -96,8 +92,8 @@ export function Header() {
         </div>
       </header>
       <dialog
-        id="studio-navigation"
         className="navdialog"
+        id="studio-navigation"
         aria-label="Studio menu"
         ref={dialog}
         onClose={() => setOpen(false)}
