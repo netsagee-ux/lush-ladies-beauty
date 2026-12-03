@@ -3,13 +3,13 @@ import Link from "next/link";
 import Image from "next/image";
 import { useState, useEffect, useRef } from "react";
 import Icon from "./Icon";
+import SocialLinks, { SocialLink } from "./SocialLinks";
 import {
   categories,
   initialServices,
   whatsapp,
   phone,
   days,
-  facebook,
   instagram,
   questions,
   money,
@@ -312,7 +312,7 @@ export function GalleryGrid({ photos, limit }) {
                   View full size
                 </a>
                 {item.source?.startsWith(instagram) && (
-                  <> · <a href={item.source} target="_blank" rel="noreferrer">Instagram post</a></>
+                  <SocialLink network="instagram" href={item.source} label="View the original Instagram post" />
                 )}
               </p>
               <button
@@ -687,9 +687,7 @@ function Film() {
         <span className="eyebrow">From Claire’s Instagram</span>
         <h2>A BioRePeel with Claire</h2>
         <p>Watch Claire at work in her Hawkwood studio.</p>
-        <a className="textlink" href={instagramReel} target="_blank" rel="noreferrer">
-          Watch the reel on Instagram
-        </a>
+        <SocialLink network="instagram" href={instagramReel} label="Watch Claire’s BioRePeel reel on Instagram" />
       </div>
       <a className="filmposter" href={instagramReel} target="_blank" rel="noreferrer" aria-label="Watch Claire’s BioRePeel treatment on Instagram">
         <img src={studioImages + "biorepeel-film.webp"} alt="Claire applying a BioRePeel facial" />
@@ -706,7 +704,7 @@ export function Gallery({ photos }) {
         a treatment to see the photos, or open one for a closer look.
       </Intro>
       <GalleryGrid photos={photos} />
-      <p><a className="textlink" href={instagram} target="_blank" rel="noreferrer">See Claire’s Instagram</a></p>
+      <div className="gallery-social"><SocialLinks /></div>
       <Film />
     </div>
   );
@@ -749,70 +747,75 @@ export function About() {
 }
 export function Contact() {
   return (
-    <div className="wrap section contact-page">
-      <Intro kicker="VISIT THE STUDIO" title="Find Claire in Hawkwood">
-        Lush Ladies Beauty is in Hawkwood, East Kilbride, G75 0DU. For
-        directions to your appointment, get in touch with Claire.
-      </Intro>
-      <div className="split top">
-        <div className="panel">
-          <h2>Get in touch</h2>
-          <p>
-            <a href="tel:+447738954200">{phone}</a>
-            <br />
-            <a href="mailto:lushladiesbeauty@hotmail.co.uk">
-              lushladiesbeauty@hotmail.co.uk
-            </a>
-            <br />
-            <a href="https://www.instagram.com/lushladiesbeauty/">
-              Instagram @lushladiesbeauty
-            </a>
-          </p>
-          <div className="actions">
-            <a className="btn dark" href={whatsapp()}>
-              WhatsApp Claire
-            </a>
-            <a className="btn outline" href={facebook}>
-              Facebook
-            </a>
-          </div>
-          <p>
-            <a
-              className="textlink"
-              href="https://www.google.com/maps/search/?api=1&query=Hawkwood+East+Kilbride"
-              target="_blank"
-              rel="noreferrer"
-            >
-              View the Hawkwood area on a map
-            </a>
-          </p>
-        </div>
-        <div className="panel">
-          <h2>Opening hours</h2>
-          {days.map(([d, h]) => (
-            <div className="line" key={d}>
-              <span>{d}</span>
-              <span>{h}</span>
-            </div>
-          ))}
-          <p>Please arrange your time before visiting.</p>
-        </div>
+    <div className="wrap section contact-page studio-guide">
+      <div className="visit-intro">
+        <Intro kicker="Find the studio" title="Visit Claire in Hawkwood">
+          My treatment room is in Hawkwood, East Kilbride, G75 0DU. Visits are by appointment.
+        </Intro>
+        <figure className="visit-room">
+          <Photo src={studioImages + "studio-bed.webp"} alt="The treatment bed at Claire’s Hawkwood studio" sizes="(max-width: 760px) 100vw, 44vw" />
+        </figure>
       </div>
+      <div className="visit-practical">
+        <section aria-labelledby="get-in-touch">
+          <h2 id="get-in-touch">Get in touch</h2>
+          <a className="visit-phone" href="tel:+447738954200">{phone}</a>
+          <a className="visit-email" href="mailto:lushladiesbeauty@hotmail.co.uk">lushladiesbeauty@hotmail.co.uk</a>
+          <div className="visit-channels">
+            <a className="btn dark" href={whatsapp()}>Message Claire</a>
+            <SocialLinks />
+          </div>
+        </section>
+        <section aria-labelledby="opening-hours">
+          <h2 id="opening-hours">Opening hours</h2>
+          <dl className="studio-hours">
+            {days.map(([day, hours]) => (
+              <div key={day}><dt>{day}</dt><dd>{hours}</dd></div>
+            ))}
+          </dl>
+        </section>
+      </div>
+      <section className="guide-line directions" aria-labelledby="directions">
+        <div>
+          <h2 id="directions">Getting here</h2>
+          <p>The map shows the Hawkwood area. Message me for directions to the treatment room before your appointment.</p>
+        </div>
+        <div className="guide-actions">
+          <a className="textlink" href="https://www.google.com/maps/search/?api=1&query=Hawkwood+East+Kilbride" target="_blank" rel="noreferrer">Open area map <Icon name="pin" size={17} /></a>
+          <a className="textlink" href={whatsapp("Hi Claire, could you send me directions to the studio for my appointment?")}>Ask for directions <Icon name="arrow" size={15} /></a>
+        </div>
+      </section>
+      <section className="first-visit" aria-labelledby="first-visit-heading">
+        <figure><Photo src={studioImages + "claire-portrait.webp"} alt="Claire Kelly, your beauty therapist" sizes="(max-width: 760px) 36vw, 220px" /></figure>
+        <div>
+          <h2 id="first-visit-heading">Your first visit</h2>
+          <p>Tell me which treatment you have in mind. If it’s your first brow or lash tint with me, get in touch before booking so we can talk about a patch test.</p>
+          <Link href="/about" className="textlink">Meet Claire <Icon name="arrow" size={15} /></Link>
+        </div>
+      </section>
+      <section className="guide-line" aria-labelledby="manage-visit">
+        <div>
+          <h2 id="manage-visit">Already booked?</h2>
+          <p>You can change an online booking in your account. If your visit is less than 24 hours away, message me directly.</p>
+        </div>
+        <div className="guide-actions"><Link href="/account" className="btn dark">Your appointments</Link></div>
+      </section>
     </div>
   );
 }
+
 export function Vouchers() {
   const [to, setTo] = useState(""),
     [from, setFrom] = useState(""),
     [amount, setAmount] = useState("");
   return (
-    <div className="wrap section vouchers-page">
+    <div className="wrap section vouchers-page studio-guide">
       <Intro kicker="GIFT VOUCHERS" title="A treat of their choice">
-        Choose an amount and send me the name you’d like on the voucher. We can
-        arrange payment and collection by message.
+        Put their name on a Lush Ladies gift voucher and choose how much you’d like to give.
       </Intro>
-      <div className="split top">
+      <div className="split top voucher-builder">
         <div className="voucherpreview">
+          <Photo src={studioImages + "studio-bed.webp"} alt="" sizes="(max-width: 760px) 94vw, 45vw" />
           <div className="giftcard">
             <img src={studioImages + "signed-wordmark.png"} alt="Lush Ladies Beauty" />
             <small>GIFT VOUCHER</small>
@@ -834,7 +837,7 @@ export function Vouchers() {
             );
           }}
         >
-          <h2>Arrange your voucher</h2>
+          <h2>Personalise your voucher</h2>
           <label>
             Recipient’s name
             <input
@@ -868,6 +871,35 @@ export function Vouchers() {
           <small>Claire will confirm payment and collection with you.</small>
         </form>
       </div>
+      <section className="gift-treatment-ideas" aria-labelledby="gift-ideas">
+        <h2 id="gift-ideas">What could they choose?</h2>
+        <div className="gift-ideas-grid">
+          {[
+            ["lashes", "An LVL lash lift", "lash-lift-profile"],
+            ["nails", "A nail appointment", "pink-biab"],
+            ["skin", "A facial with Claire", "biorepeel-film"],
+          ].map(([slug, name, image]) => (
+            <Link key={slug} href={"/treatments/" + slug}>
+              <span className="gift-treatment-photo"><Photo src={studioImages + image + ".webp"} alt="" sizes="(max-width: 540px) 94vw, 30vw" /></span>
+              <span className="gift-treatment-label">{name}<Icon name="arrow" size={17} /></span>
+            </Link>
+          ))}
+        </div>
+      </section>
+      <section className="guide-line" aria-labelledby="voucher-collection">
+        <div>
+          <h2 id="voucher-collection">Collect in Hawkwood</h2>
+          <p>Once you’ve sent your voucher details, I’ll confirm payment and arrange a time for you to collect it from the studio.</p>
+        </div>
+        <div className="guide-actions"><Link className="textlink" href="/contact">Find the studio <Icon name="pin" size={17} /></Link></div>
+      </section>
+      <section className="guide-line voucher-redeem" aria-labelledby="voucher-use">
+        <div>
+          <h2 id="voucher-use">Have a gift voucher?</h2>
+          <p>Send me the details on your voucher and the treatment you’d like. We can find a time for your visit.</p>
+        </div>
+        <div className="guide-actions"><a className="btn dark" href={whatsapp("Hi Claire, I have a Lush Ladies gift voucher and would like to arrange a visit.")}>Arrange a visit</a></div>
+      </section>
     </div>
   );
 }

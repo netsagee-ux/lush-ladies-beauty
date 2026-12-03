@@ -3,7 +3,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useEffect, useRef, useId } from "react";
 import Icon from "./Icon";
-import { instagram, whatsapp, phone } from "../lib/salon";
+import SocialLinks from "./SocialLinks";
+import { whatsapp, phone } from "../lib/salon";
 export function Wordmark() {
   const id = useId();
   return (
@@ -101,6 +102,7 @@ export function Header() {
             </Link>
           ))}
         </nav>
+        <SocialLinks />
       </dialog>
     </>
   );
@@ -138,7 +140,7 @@ export function Footer() {
           <h3>Get in touch</h3>
           <a href={"tel:+447738954200"}>{phone}</a>
           <a href={whatsapp()}>Message Claire</a>
-          <a href={instagram}>Instagram</a>
+          <SocialLinks />
         </div>
       </div>
       <div className="footlast">

@@ -1,4 +1,14 @@
 const paths = {
+  instagram: (
+    <>
+      <rect x="2.8" y="2.8" width="18.4" height="18.4" rx="5.2" strokeWidth="1.9" />
+      <circle cx="12" cy="12" r="4.35" strokeWidth="1.9" />
+      <circle cx="17.65" cy="6.45" r="1.2" fill="currentColor" stroke="none" />
+    </>
+  ),
+  facebook: (
+    <path fill="currentColor" stroke="none" d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.413c0-3.026 1.792-4.698 4.533-4.698 1.312 0 2.686.236 2.686.236v2.971H15.83c-1.49 0-1.955.931-1.955 1.886v2.265h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073Z" />
+  ),
   arrow: <path d="M5 19 19 5M6 5h13v13" />,
   menu: (
     <>

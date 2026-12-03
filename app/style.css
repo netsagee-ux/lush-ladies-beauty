@@ -1,4 +1,5 @@
 :root {
+  --home-feature-size: clamp(2.1rem, 1.6rem + 2.45vw, 3.8rem);
   --ivory: #f6f1e8;
   --pale: #fcfaf6;
   --ink: #211911;
@@ -1532,7 +1533,8 @@ cite {
 }
 .edit-text h2,
 .voucher-edit h2 {
-  font-size: clamp(3.55rem, 6.6vw, 7.2rem);
+  font-size: var(--home-feature-size);
+  line-height: 1.08;
 }
 .edit-text p,
 .voucher-edit p,
@@ -1584,7 +1586,10 @@ cite {
   text-align: center;
   margin-bottom: clamp(1.8rem, 4vw, 3.3rem);
 }
-.discovery h2,
+.discovery h2 {
+  font-size: var(--home-feature-size);
+  line-height: 1.08;
+}
 .work-edit h2,
 .faq-edit h2,
 .visit-edit h2 {
@@ -1639,7 +1644,7 @@ cite {
   gap: 1rem;
 }
 .index-heading h2 {
-  font-size: clamp(3.15rem, 7vw, 7.6rem);
+  font-size: var(--home-feature-size);
   margin: 0;
   line-height: 0.97;
   letter-spacing: -0.075em;
@@ -2203,7 +2208,21 @@ cite {
 .header-actions .round svg, .navhead .round svg { width: 17px; height: 17px; }
 .header.over .round svg { filter: drop-shadow(0 1px 3px #20150fcc); }
 .header .navbook svg { width: 12px; height: 12px; }
-.header .original-mark { transform: scale(1.07); transform-origin: left center; }
+.header .original-mark, .navhead .original-mark, .footgrid .original-mark {
+  width: clamp(154px, 13.2vw, 198px);
+  height: auto;
+}
+.header-actions button.round svg, .navhead button.round svg { width: 24px; height: 24px; }
+@media (max-width: 760px) {
+  .header .original-mark { width: clamp(112px, 33vw, 144px); }
+  .header-inner { column-gap: .35rem; }
+}
+@media (max-width: 370px) {
+  .header .original-mark { width: 111px; }
+  .header .header-inner { padding-inline: .65rem; }
+  .header-actions { gap: .15rem; }
+  .header .navbook { padding-inline: .52rem; }
+}
 .header.over .original-mark { filter: drop-shadow(0 1px 4px #251910aa); }
 .navdialog nav a { font-size: clamp(1.35rem, 2vw, 1.55rem); line-height: 1.35; }
 .navdialog nav svg { width: 16px; height: 16px; }
@@ -2223,3 +2242,115 @@ cite {
 .gallerytile .tilephoto .instagram-artwork { object-fit: contain !important; }
 .voucher-edit figure img { object-position: 50% 47%; }
 .giftcard img[src$="signed-wordmark.png"] { filter: brightness(0); opacity: .76; }
+
+.social-links { display: inline-flex; align-items: center; gap: .25rem; }
+a.social-icon, footer a.social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  margin: 0;
+  color: inherit;
+  vertical-align: middle;
+  text-decoration: none;
+}
+.social-icon svg { flex: none; }
+.social-icon:hover { opacity: .73; }
+.navdialog > .social-links { margin-top: 1.1rem; }
+.gallery-social { margin-block: 1rem; }
+.lightnav p .social-icon { margin-left: .3rem; }
+
+.studio-guide { max-width: 1336px; }
+.studio-guide h1 { font-size: clamp(2.65rem, 2rem + 3vw, 5rem); line-height: 1.05; }
+.studio-guide h2 { font-size: clamp(1.65rem, 1.25rem + 1.65vw, 2.8rem); line-height: 1.12; }
+.studio-guide :is(figure, dl, dd) { margin: 0; }
+.studio-guide .intro { margin-bottom: clamp(1.75rem, 3.5vw, 3.1rem); }
+.visit-intro, .visit-practical, .guide-line, .first-visit {
+  display: grid;
+  gap: clamp(1.25rem, 4vw, 4rem);
+  align-items: center;
+}
+.visit-intro { grid-template-columns: .95fr 1.05fr; }
+.visit-intro .intro { margin: 0; }
+.visit-intro .intro p { max-width: 38ch; }
+.visit-room, .first-visit figure, .gift-treatment-photo { position: relative; overflow: hidden; }
+.visit-room { aspect-ratio: 1.9; background: #ded0bd; }
+.visit-practical { grid-template-columns: 1fr 1fr; align-items: start; }
+.visit-practical, .guide-line, .first-visit, .gift-treatment-ideas {
+  padding-block: clamp(2.1rem, 5vw, 4.4rem);
+  border-top: 1px solid var(--line);
+}
+.visit-practical { margin-top: clamp(1.75rem, 4vw, 3.4rem); }
+.visit-practical h2 { margin-bottom: 1.15rem; }
+.visit-phone, .visit-email { display: block; width: fit-content; }
+.visit-phone { font-size: clamp(1.18rem, 1rem + .8vw, 1.55rem); }
+.visit-email { color: var(--mute); overflow-wrap: anywhere; }
+.visit-channels, .guide-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.15rem; }
+.visit-channels { margin-top: 1.2rem; }
+.studio-hours > div { display: flex; gap: .75rem; justify-content: space-between; padding-block: .4rem; border-bottom: 1px solid var(--line); }
+.studio-hours dd { text-align: right; color: var(--mute); font-variant-numeric: tabular-nums; }
+.guide-line { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+.guide-line p, .first-visit p { max-width: 55ch; margin-bottom: 0; }
+.guide-actions { justify-content: flex-end; }
+.studio-guide .textlink { display: inline-flex; align-items: center; gap: .48rem; }
+.first-visit { grid-template-columns: clamp(140px, 17vw, 218px) minmax(0, 1fr); }
+.first-visit figure { aspect-ratio: 1; }
+.first-visit p + a { margin-top: .65rem; }
+
+.voucher-builder { gap: clamp(1.35rem, 4vw, 3.5rem); }
+.voucher-builder .voucherpreview {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 0;
+  background: #504033;
+  padding: clamp(1.45rem, 4.6vw, 4.5rem);
+}
+.voucher-builder .voucherpreview > img { z-index: -2; }
+.voucher-builder .voucherpreview::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  background: linear-gradient(118deg, #362b248a, #30231b38);
+}
+.voucher-builder .giftcard {
+  width: min(100%, 365px);
+  padding: 1.3rem;
+  border-radius: 2px;
+  transform: rotate(-3deg);
+  box-shadow: 0 12px 24px #20170f44;
+  overflow-wrap: anywhere;
+  row-gap: .12rem;
+}
+.voucher-builder .giftcard img { width: min(100%, 175px); min-width: 92px; }
+.voucher-builder form.panel {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 0;
+}
+.voucher-builder form h2 { font-size: clamp(1.55rem, 1.2rem + 1.2vw, 2.25rem); }
+.voucher-builder form label { gap: .3rem; }
+.voucher-builder form input { border-radius: 0; background: var(--pale); }
+.voucher-builder + .gift-treatment-ideas { margin-top: clamp(2.2rem, 5vw, 4.5rem); }
+.gift-ideas-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.9rem, 2.1vw, 1.8rem); margin-top: 1.45rem; }
+.gift-treatment-photo { display: block; aspect-ratio: 1.5; background: #e0d4c8; }
+.gift-treatment-label { display: flex; align-items: center; justify-content: space-between; gap: .55rem; padding-block: .75rem; font-weight: 500; }
+.gift-treatment-label svg { flex-shrink: 0; }
+.studio-guide > section:last-child { padding-bottom: 0; }
+@media (max-width: 760px) {
+  .visit-intro, .visit-practical, .guide-line { grid-template-columns: 1fr; }
+  .guide-actions { justify-content: flex-start; }
+  .visit-room { aspect-ratio: 2; }
+  .voucher-builder .voucherpreview { min-height: 235px; }
+  .first-visit { grid-template-columns: minmax(90px, 22%) minmax(0, 1fr); align-items: start; }
+}
+@media (max-width: 540px) {
+  .gift-ideas-grid { grid-template-columns: 1fr; gap: 0; }
+  .gift-ideas-grid a { display: grid; grid-template-columns: minmax(85px, 29%) 1fr; align-items: center; gap: 1rem; padding-block: .65rem; border-bottom: 1px solid var(--line); }
+  .gift-treatment-photo { aspect-ratio: 1.35; }
+  .gift-treatment-label { padding: 0; }
+}
