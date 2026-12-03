@@ -57,7 +57,7 @@ export function Header() {
           </Link>
           <div className="header-actions">
             <Link className="navbook" href="/book">
-              Book online <Icon name="arrow" size={15} />
+              Book a visit <Icon name="arrow" size={15} />
             </Link>
             <Link className="round" href="/account" aria-label="Your account">
               <Icon name="user" />
@@ -130,7 +130,7 @@ export function Footer() {
           <nav className="footer-column" aria-labelledby="footer-visit">
             <h2 id="footer-visit">Your visit</h2>
             <Link href="/book">Book an appointment</Link>
-            <Link href="/account">Your appointments</Link>
+            <Link href="/account">Customer accounts</Link>
             <Link href="/contact">Opening hours</Link>
             <Link href="/faqs">Questions and policies</Link>
           </nav>

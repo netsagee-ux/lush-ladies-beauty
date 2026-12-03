@@ -1,3 +1,4 @@
+import { fulfilVoucher } from "../../../../lib/voucher-orders";
 import Stripe from "stripe";
 import { gateway } from "../../../../lib/gateways";
 import { settlePayment } from "../../../../lib/payments";
@@ -17,6 +18,10 @@ export async function POST(req) {
     return new Response(null, { status: 400 });
   }
   const i = event.data.object;
+  if (event.type === "checkout.session.completed" && i.metadata?.voucherOrder) {
+    try { await fulfilVoucher(i); }
+    catch { return new Response(null, {status:503}); }
+  }
   if (event.type === "payment_intent.succeeded" && i.metadata?.bookingId) {
     await settlePayment(
       "stripe",

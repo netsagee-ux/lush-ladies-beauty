@@ -2,7 +2,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { studio, Notice, useData } from "./useStudio";
-import { Intro } from "./Public";
+import { StudioLead, VisitBand } from "./StudioPages";
 import { formatTime } from "../lib/salon";
 export function Offers({ offers = [] }) {
   return offers.length ? (
@@ -44,12 +44,14 @@ export function Offers({ offers = [] }) {
 export function OfferPage() {
   const { data } = useData();
   return (
-    <div className="wrap section">
-      <Intro kicker="AT LUSH LADIES" title="Studio offers">
-        Find Claire’s current offers and choose an appointment that suits you.
-      </Intro>
-      <Offers offers={data?.offers} />
-    </div>
+    <>
+      <StudioLead title="Studio offers" photo="lash-lift-finish" position="50% 40%">Seasonal appointments and offers from Claire’s treatment room in Hawkwood.</StudioLead>
+      <section className="wrap section offer-menu"><h2>Current offers</h2>
+        <Offers offers={data?.offers} />
+        <Link className="textlink" href="/treatments">Browse the treatment menu</Link>
+      </section>
+      <VisitBand title="Give a treatment" href="/vouchers" label="Explore vouchers">Choose an LVL lash lift for a friend, or put an amount towards their next visit.</VisitBand>
+    </>
   );
 }
 export function Member({ data, refresh }) {

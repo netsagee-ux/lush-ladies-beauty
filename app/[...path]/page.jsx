@@ -5,10 +5,10 @@ import {
   Contact,
   Treatments,
   Vouchers,
-  Intro,
   FAQ,
 } from "../../components/Public";
-import { Booking, Account } from "../../components/Clients";
+import VisitRequest from "../../components/VisitRequest";
+import { AccountUpdate, StudioLead } from "../../components/StudioPages";
 import { OfferPage } from "../../components/Member";
 import Dashboard from "../../components/Dashboard";
 import { categories, whatsapp } from "../../lib/salon";
@@ -32,7 +32,9 @@ const pages = {
 export async function generateMetadata({ params }) {
   const { path } = await params,
     k = path.join("/");
+  const category = path[0] === "treatments" && categories.find(c => c.slug === path[1]);
   return {
+    ...(category ? { description: category.description + " Book with Claire Kelly in East Kilbride on WhatsApp." } : {}),
     title:
       pages[k] ||
       categories.find((c) => c.slug === path[1])?.heading ||
@@ -58,10 +60,10 @@ export default async function Page({ params, searchParams }) {
       return <OfferPage />;
     case "book":
       return (
-        <Booking
+        <VisitRequest
           initialOffer={typeof q.offer === "string" ? q.offer : ""}
           initial={typeof q.service === "string" ? q.service : ""}
-          repeatId={typeof q.move === "string" ? q.move : ""}
+          moving={typeof q.move === "string" && !!q.move}
         />
       );
     case "gallery":
@@ -75,26 +77,22 @@ export default async function Page({ params, searchParams }) {
     case "login":
     case "account":
     case "signup":
-      return <Account mode={k === "signup" ? "signup" : "login"} />;
+      return <AccountUpdate />;
     case "dashboard":
     case "dashboard/preview":
       return <Dashboard preview={k.endsWith("preview")} />;
     case "faqs":
       return (
-        <div className="wrap narrow section">
-          <Intro kicker="YOUR VISIT" title="Questions and policies" />
-          <FAQ full />
-        </div>
+        <><StudioLead compact title="Questions & policies">A few things to know before booking your visit to Lush Ladies Beauty.</StudioLead><div className="wrap narrow section"><FAQ full /></div></>
       );
     case "privacy":
       return (
+        <>
+        <StudioLead compact title="Privacy">How Claire handles appointment enquiries, vouchers and studio records.</StudioLead>
         <div className="wrap narrow section prose">
-          <Intro kicker="YOUR INFORMATION" title="Privacy" />
-          <h2>Bookings and accounts</h2>
+          <h2>Appointment enquiries</h2>
           <p>
-            The studio uses your name, email address and contact number to
-            manage appointments. An essential session cookie keeps you signed
-            in. Passwords are stored as salted hashes.
+            When you send an appointment request, WhatsApp opens with your treatment details. Claire uses the information you send to arrange your visit. For email vouchers, the studio uses the names and email address you provide to issue and deliver your gift. Where online card checkout is available, Stripe handles payment and an email service delivers the voucher.
           </p>
           <h2>Studio records</h2>
           <p>
@@ -107,7 +105,7 @@ export default async function Page({ params, searchParams }) {
           <p>
             The gallery includes images Claire has shared on the salon’s
             Instagram profile. Get in touch to ask about an image, change your
-            account details or request removal of your information.
+            contact details or request removal of your information.
           </p>
           <a
             className="btn dark"
@@ -117,7 +115,7 @@ export default async function Page({ params, searchParams }) {
           >
             Contact Claire
           </a>
-        </div>
+        </div></>
       );
     default:
       notFound();

@@ -4,6 +4,7 @@ import "@fontsource/poppins/latin-500.css";
 import "@fontsource/poppins/latin-600.css";
 import "@fontsource/poppins/latin-700.css";
 import "./style.css";
+import "./studio-pages.css";
 import { Header, Footer } from "../components/Frame";
 export const metadata = {
   title: {
@@ -11,7 +12,7 @@ export const metadata = {
     template: "%s | Lush Ladies Beauty",
   },
   description:
-    "Skin, brows, lashes, nails and waxing with Claire Kelly in Hawkwood, East Kilbride. Browse treatments, see the studio diary or arrange a gift voucher.",
+    "Skin, brows, lashes, nails and waxing with Claire Kelly in Hawkwood, East Kilbride. Browse treatments, book on WhatsApp or arrange a lash lift gift voucher by email.",
 };
 export const viewport = {
   width: "device-width",

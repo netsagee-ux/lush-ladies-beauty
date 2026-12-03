@@ -138,7 +138,10 @@ export async function POST(req) {
     } catch {
       throw new StudioError("Check the form and try again.");
     }
-    if (["signup", "login", "ownerLogin", "ownerSetup"].includes(b.action)) {
+    if (["signup", "login", "book", "reschedule"].includes(b.action)) {
+      throw new StudioError("Customer accounts are planned for the second update. Please arrange your visit with Claire on WhatsApp.", 409);
+    }
+    if (["ownerLogin", "ownerSetup"].includes(b.action)) {
       const { user, token } = await authenticate(req, b),
         out = reply({ user });
       out.cookies.set(cookieName, token, {
@@ -409,7 +412,12 @@ export async function POST(req) {
           Number.isInteger(p) && p > 0 && p <= 100000,
           "Enter a voucher amount between 1p and £1,000.",
         );
+        const email = str(b.email, 254);
+        requireThat(!email || /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email), "Check the voucher email address.");
         d.vouchers.push({
+          kind: b.kind === "lash" ? "lash" : "credit",
+          sender: str(b.sender, 70),
+          email,
           code: randomBytes(6).toString("hex").toUpperCase(),
           amount: p,
           balance: p,

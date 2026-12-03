@@ -3,6 +3,8 @@ import Link from "next/link";
 import Image from "next/image";
 import { useState, useEffect, useRef } from "react";
 import Icon from "./Icon";
+import { StudioLead, VisitBand } from "./StudioPages";
+import GiftOrder from "./GiftOrder";
 import SocialLinks, { SocialLink } from "./SocialLinks";
 import {
   categories,
@@ -97,7 +99,7 @@ export function Hero() {
         </h1>
         <p>
           I’m Claire Kelly. I do lashes, brows, nails, waxing and facials here
-          in Hawkwood. Book a time online or drop me a message if that’s easier.
+          in Hawkwood. Choose a treatment and message me on WhatsApp to book.
         </p>
         <div className="actions">
           <Link className="btn light" href="/book">
@@ -368,7 +370,7 @@ function TreatmentIndex({ photos, services }) {
             <h2 id="menu-heading">SERVICES</h2>
           </div>
           <Link href="/book" className="btn light">
-            Book online <Icon name="arrow" size={17} />
+            Book a visit <Icon name="arrow" size={17} />
           </Link>
         </div>
         <div className="index-layout">
@@ -539,8 +541,7 @@ export function Home({ photos }) {
               just for them.
             </h2>
             <p>
-              Message me with the amount you’d like on your gift voucher and
-              we’ll find a time for you to collect it from the studio.
+              Give someone a lash lift or let them choose a treatment. Arrange a voucher by email or collect one from the studio.
             </p>
             <Link className="btn dark" href="/vouchers">
               Arrange a voucher <Icon name="arrow" size={17} />
@@ -621,36 +622,18 @@ export function Treatments({ slug, photos }) {
   const { data } = useData();
   const cat = categories.find((c) => c.slug === slug),
     sv = (data?.services || initialServices).filter(
-      (s) => !cat || s.category === slug,
+      (s) => s.active !== false && (!cat || s.category === slug),
     );
   return (
     <>
-      <div className="wrap treatment-lead">
-        <Intro
-          kicker="THE TREATMENT MENU"
-          title={cat ? cat.heading : "Treatments"}
-        >
-          {cat
-            ? cat.description
-            : "Choose a treatment to see what Claire offers at her Hawkwood studio."}
-        </Intro>
-        <figure>
-          <Photo
-            src={
-              cat
-                ? imageFor(slug, photos) || studioImages + "studio-bed.webp"
-                : studioImages + "studio-bed.webp"
-            }
-            alt={
-              cat && imageFor(slug, photos)
-                ? cat.heading + " at the studio"
-                : "The treatment bed in Claire’s Hawkwood studio"
-            }
-          />
-        </figure>
-      </div>
+      <StudioLead section={!!cat} title={cat ? cat.heading : "Our treatments"}
+        photo={cat ? (imageFor(slug, photos)?.split("/").pop()?.replace(".webp","") || "studio-bed") : "studio-bed"}
+        position={slug === "lashes" || slug === "brows" ? "50% 29%" : "50% 45%"}
+        action={{href:"#treatment-menu", label:cat ? "View treatment menu" : "Explore the menu"}}>
+        {cat ? cat.description : "Skin, brows, lashes, nails and waxing with Claire Kelly in Hawkwood, East Kilbride."}
+      </StudioLead>
       <TreatmentRail />
-      <section className="wrap section">
+      <section className="wrap section treatment-menu" id="treatment-menu">
         {!cat && (
           <div className="allcards">
             {categories.map((c) => (
@@ -658,7 +641,7 @@ export function Treatments({ slug, photos }) {
             ))}
           </div>
         )}
-        <h2>{cat ? "Your appointment" : "The full menu"}</h2>
+        <h2>{cat ? "Menu & prices" : "The full menu"}</h2>
         <div className="servicelist">
           {sv.map((s) => (
             <div key={s.id}>
@@ -670,13 +653,14 @@ export function Treatments({ slug, photos }) {
                   {money(s.price)}
                 </p>
               </div>
-              <Link className="btn outline" href={"/book?service=" + s.id}>
-                Choose treatment
-              </Link>
+              <a className="btn outline" aria-label={"Book " + s.name + " on WhatsApp"} href={whatsapp("Hi Claire, I’d like to book " + s.name + ". Could you confirm the price and available times?")}>
+                Book on WhatsApp
+              </a>
             </div>
           ))}
         </div>
       </section>
+      <VisitBand title="Not sure what to choose?" href="/contact" label="Get in touch">Tell Claire what you have in mind before you book.</VisitBand>
     </>
   );
 }
@@ -698,27 +682,30 @@ function Film() {
 }
 export function Gallery({ photos }) {
   return (
-    <div className="wrap section">
-      <Intro kicker="THE STUDIO GALLERY" title="The studio photo album">
-        Lash lifts, brow appointments and afternoons in the treatment room. Pick
-        a treatment to see the photos, or open one for a closer look.
-      </Intro>
-      <GalleryGrid photos={photos} />
-      <div className="gallery-social"><SocialLinks /></div>
-      <Film />
-    </div>
+    <>
+      <StudioLead title="Studio gallery" photo="pink-biab" position="50% 45%" action={{href:"#photo-album",label:"Browse the album"}}>
+        A closer look at my lash lifts, brow work, manicures and facials in East Kilbride.
+      </StudioLead>
+      <div className="wrap section studio-album" id="photo-album">
+        <h2>From Claire’s camera</h2>
+        <GalleryGrid photos={photos} />
+        <div className="gallery-social"><SocialLinks /></div>
+        <Film />
+      </div>
+    </>
   );
 }
 export function About() {
   return (
-    <div className="wrap section">
+    <>
+      <StudioLead title="Meet Claire" photo="studio-bed" action={{href:"#claires-story",label:"My story"}}>
+        I’m Claire Kelly, the therapist behind Lush Ladies Beauty in Hawkwood.
+      </StudioLead>
+      <div className="wrap section" id="claires-story">
       <div className="split story">
         <div>
-          <Intro kicker="MEET YOUR THERAPIST" title="I’m Claire Kelly.">
-            I trained at college and qualified as a beauty therapist in 2004.
-            Lush Ladies began as a mobile salon, so my first treatment rooms
-            were my clients’ own homes.
-          </Intro>
+          <h2>From mobile visits to my own studio</h2>
+          <p>I trained at college and qualified as a beauty therapist in 2004. Lush Ladies began as a mobile salon, so my first treatment rooms were my clients’ own homes.</p>
           <p>
             I went on to work in a hotel spa and in salons across South
             Lanarkshire. These days you’ll find me in Hawkwood. I do brows,
@@ -743,19 +730,17 @@ export function About() {
         </a>
       </div>
     </div>
+    <VisitBand>Explore the treatments I offer from my studio in Hawkwood.</VisitBand>
+    </>
   );
 }
 export function Contact() {
   return (
-    <div className="wrap section contact-page studio-guide">
-      <div className="visit-intro">
-        <Intro kicker="Find the studio" title="Visit Claire in Hawkwood">
-          My treatment room is in Hawkwood, East Kilbride, G75 0DU. Visits are by appointment.
-        </Intro>
-        <figure className="visit-room">
-          <Photo src={studioImages + "studio-bed.webp"} alt="The treatment bed at Claire’s Hawkwood studio" sizes="(max-width: 760px) 100vw, 44vw" />
-        </figure>
-      </div>
+    <>
+      <StudioLead title="Find the studio" photo="studio-bed" action={{href:"#get-in-touch",label:"Contact Claire"}}>
+        My treatment room is in Hawkwood, East Kilbride, G75 0DU. Visits are by appointment.
+      </StudioLead>
+      <div className="wrap section contact-page studio-guide">
       <div className="visit-practical">
         <section aria-labelledby="get-in-touch">
           <h2 id="get-in-touch">Get in touch</h2>
@@ -796,81 +781,21 @@ export function Contact() {
       <section className="guide-line" aria-labelledby="manage-visit">
         <div>
           <h2 id="manage-visit">Already booked?</h2>
-          <p>You can change an online booking in your account. If your visit is less than 24 hours away, message me directly.</p>
+          <p>Send me your appointment date and let me know what you’d like to change. Please give me at least 24 hours’ notice if you can.</p>
         </div>
-        <div className="guide-actions"><Link href="/account" className="btn dark">Your appointments</Link></div>
+        <div className="guide-actions"><a href={whatsapp("Hi Claire, I’d like to change my appointment.")} className="btn dark">Change a visit on WhatsApp</a></div>
       </section>
     </div>
+    </>
   );
 }
 
 export function Vouchers() {
-  const [to, setTo] = useState(""),
-    [from, setFrom] = useState(""),
-    [amount, setAmount] = useState("");
   return (
-    <div className="wrap section vouchers-page studio-guide">
-      <Intro kicker="GIFT VOUCHERS" title="A treat of their choice">
-        Put their name on a Lush Ladies gift voucher and choose how much you’d like to give.
-      </Intro>
-      <div className="split top voucher-builder">
-        <div className="voucherpreview">
-          <Photo src={studioImages + "studio-bed.webp"} alt="" sizes="(max-width: 760px) 94vw, 45vw" />
-          <div className="giftcard">
-            <img src={studioImages + "signed-wordmark.png"} alt="Lush Ladies Beauty" />
-            <small>GIFT VOUCHER</small>
-            {to && <strong>For {to}</strong>}
-            {amount && <span>£{amount}</span>}
-            {from && <span>From {from}</span>}
-          </div>
-        </div>
-        <form
-          className="panel stack"
-          onSubmit={(e) => {
-            e.preventDefault();
-            location.href = whatsapp(
-              "Hi Claire, I'd like to arrange a gift voucher" +
-                (amount ? " for £" + amount : "") +
-                (to ? " for " + to : "") +
-                (from ? " from " + from : "") +
-                ". Could you let me know how to pay and collect it?",
-            );
-          }}
-        >
-          <h2>Personalise your voucher</h2>
-          <label>
-            Recipient’s name
-            <input
-              maxLength="70"
-              value={to}
-              onChange={(e) => setTo(e.target.value)}
-              autoComplete="off"
-            />
-          </label>
-          <label>
-            Your name
-            <input
-              maxLength="70"
-              value={from}
-              onChange={(e) => setFrom(e.target.value)}
-              autoComplete="given-name"
-            />
-          </label>
-          <label>
-            Amount in pounds <small>Optional</small>
-            <input
-              type="number"
-              min="1"
-              max="1000"
-              step="0.01"
-              value={amount}
-              onChange={(e) => setAmount(e.target.value)}
-            />
-          </label>
-          <button className="btn dark">Enquire on WhatsApp</button>
-          <small>Claire will confirm payment and collection with you.</small>
-        </form>
-      </div>
+    <>
+      <StudioLead compact title="Gift vouchers">Give a friend an LVL lash lift with Claire, or choose an amount they can put towards their favourite treatment.</StudioLead>
+      <div className="wrap section vouchers-page studio-guide">
+      <GiftOrder />
       <section className="gift-treatment-ideas" aria-labelledby="gift-ideas">
         <h2 id="gift-ideas">What could they choose?</h2>
         <div className="gift-ideas-grid">
@@ -889,17 +814,18 @@ export function Vouchers() {
       <section className="guide-line" aria-labelledby="voucher-collection">
         <div>
           <h2 id="voucher-collection">Collect in Hawkwood</h2>
-          <p>Once you’ve sent your voucher details, I’ll confirm payment and arrange a time for you to collect it from the studio.</p>
+          <p>Prefer a paper voucher? Message me and we’ll agree a collection time at the studio.</p>
         </div>
         <div className="guide-actions"><Link className="textlink" href="/contact">Find the studio <Icon name="pin" size={17} /></Link></div>
       </section>
       <section className="guide-line voucher-redeem" aria-labelledby="voucher-use">
         <div>
           <h2 id="voucher-use">Have a gift voucher?</h2>
-          <p>Send me the details on your voucher and the treatment you’d like. We can find a time for your visit.</p>
+          <p>Send me your voucher code and a day that suits you. If your lash lift voucher has a start date, I’ll confirm when you can use it.</p>
         </div>
         <div className="guide-actions"><a className="btn dark" href={whatsapp("Hi Claire, I have a Lush Ladies gift voucher and would like to arrange a visit.")}>Arrange a visit</a></div>
       </section>
     </div>
+    </>
   );
 }

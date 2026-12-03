@@ -1,4 +1,5 @@
 "use client";
+import { voucherMessage } from "../lib/voucher-mail";
 import { useState } from "react";
 import PaymentSettings from "./PaymentSettings";
 import { AccessForm } from "./Clients";
@@ -88,7 +89,7 @@ function demoAction(d, action, b) {
       code: crypto.randomUUID().slice(0, 8).toUpperCase(),
       amount: p,
       balance: p,
-      recipient: b.recipient,
+      recipient: b.recipient, sender:b.sender, email:b.email, kind:b.kind,
     });
   }
   if (action === "redeem") {
@@ -647,6 +648,9 @@ function Desk({ data, run, preview = false, onExit, refresh }) {
                   Recipient’s name
                   <input name="recipient" required maxLength={80} />
                 </label>
+                <label>Voucher type<select name="kind"><option value="credit">Studio credit</option><option value="lash">LVL lash lift</option></select></label>
+                <label>Gift from<input name="sender" maxLength={70} /></label>
+                <label>Delivery email (optional)<input type="email" name="email" maxLength={254} /></label>
                 <label>
                   Amount received in pounds
                   <input
@@ -687,6 +691,7 @@ function Desk({ data, run, preview = false, onExit, refresh }) {
                   <span>
                     {v.recipient}
                     <small>{v.code}</small>
+                    {v.email && <a className="textlink" href={"mailto:" + encodeURIComponent(v.email) + "?subject=" + encodeURIComponent("Your Lush Ladies Beauty gift voucher") + "&body=" + encodeURIComponent(voucherMessage(v))}>{v.emailAccepted ? "Open email copy" : "Prepare voucher email"}</a>}
                   </span>
                   <strong>{money(v.balance)} left</strong>
                 </div>

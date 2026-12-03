@@ -1,0 +1,214 @@
+.studio-lead {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.studio-lead.photographic {
+  background: #191611;
+  color: #fffaf6;
+}
+.studio-lead > img {
+  z-index: -2;
+  object-fit: cover;
+}
+.studio-lead.photographic::after {
+  position: absolute;
+  content: "";
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(16, 12, 10, 0.89),
+      rgba(19, 14, 11, 0.74) 34%,
+      rgba(19, 14, 11, 0.18) 73%
+    ),
+    linear-gradient(0deg, rgba(16, 12, 10, 0.27), transparent 65%);
+}
+.lead-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  min-height: clamp(370px, 58svh, 600px);
+  padding-block: clamp(2rem, 5vw, 4.8rem);
+}
+.lead-path {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.73rem;
+  letter-spacing: 0.07em;
+  margin-bottom: clamp(1rem, 2.3vw, 1.8rem);
+}
+.lead-path span[aria-hidden] {
+  opacity: 0.6;
+}
+.studio-lead h1 {
+  margin: 0;
+  font-size: clamp(2.3rem, 1.6rem + 3.55vw, 4.8rem);
+  text-transform: uppercase;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+  max-width: 19ch;
+  line-height: 1.02;
+}
+.studio-lead p {
+  color: inherit;
+  max-width: 49ch;
+  margin: 1rem 0 0;
+  font-size: clamp(1rem, 0.95rem + 0.28vw, 1.14rem);
+}
+.studio-lead .btn {
+  margin-top: 1.4rem;
+  gap: 0.55rem;
+}
+.studio-lead.paper {
+  background: #eee6dc;
+  border-bottom: 1px solid var(--line);
+}
+.studio-lead.paper .lead-path {
+  color: #625349;
+}
+.studio-lead.paper p {
+  color: var(--mute);
+}
+.compact .lead-content {
+  min-height: 0;
+  padding-block: clamp(2.6rem, 6vw, 5rem);
+}
+.compact h1 {
+  max-width: none;
+}
+.booking-spread,
+.release-options {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: clamp(2rem, 7vw, 7rem);
+  padding-block: clamp(2.2rem, 5vw, 4.7rem);
+}
+.booking-spread h2,
+.release-options h2,
+.treatment-menu h2,
+.offer-menu h2,
+.studio-album h2,
+.story h2,
+.visit-band h2 {
+  font-size: clamp(1.65rem, 1.3rem + 1.6vw, 2.9rem);
+}
+.request-form {
+  max-width: 40rem;
+}
+.request-form .btn,
+.visit-band .btn {
+  gap: 0.6rem;
+}
+.request-form input,
+.request-form select,
+.voucher-builder select {
+  border-radius: 0;
+}
+.visit-aside,
+.release-options article + article {
+  border-left: 1px solid var(--line);
+  padding-left: clamp(1.3rem, 3.8vw, 4rem);
+}
+.visit-aside {
+  align-self: start;
+}
+.release-options article > svg {
+  margin-bottom: 0.85rem;
+  color: #796245;
+}
+.visit-band {
+  background: #25201c;
+  color: #fff9f1;
+}
+.visit-band > div {
+  padding-block: clamp(2.2rem, 4.5vw, 4rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+.visit-band h2 {
+  margin: 0;
+}
+.visit-band p {
+  color: #e5d9cc;
+  margin: 0.6rem 0 0;
+}
+.visit-band .btn {
+  flex-shrink: 0;
+}
+.treatment-menu .allcards {
+  margin-bottom: clamp(2.2rem, 5vw, 4rem);
+}
+.treatment-menu .servicelist .btn {
+  white-space: nowrap;
+}
+.studio-album .filterbar {
+  margin-block: 1.35rem;
+}
+.contact-page .visit-practical:first-child {
+  padding-top: 0;
+  border-top: 0;
+  margin-top: 0;
+}
+.gift-names {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+}
+.voucher-builder .gift-backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.voucher-builder .giftcard {
+  overflow-wrap: anywhere;
+}
+.gift-how {
+  font-size: 0.92rem;
+}
+@media (max-width: 700px) {
+  .lead-content {
+    min-height: clamp(340px, 53svh, 440px);
+  }
+  .studio-lead.photographic::after {
+    background: linear-gradient(
+      0deg,
+      rgba(18, 13, 10, 0.93),
+      rgba(18, 13, 10, 0.61) 56%,
+      rgba(18, 13, 10, 0.12)
+    );
+  }
+  .booking-spread,
+  .release-options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .release-options article + article,
+  .visit-aside {
+    border-left: 0;
+    padding-left: 0;
+    border-top: 1px solid var(--line);
+    padding-top: 1.5rem;
+  }
+  .visit-band > div {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .treatment-menu .servicelist > div {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+}
+@media (max-width: 420px) {
+  .gift-names {
+    grid-template-columns: 1fr;
+  }
+}

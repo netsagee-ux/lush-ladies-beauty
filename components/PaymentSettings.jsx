@@ -89,7 +89,7 @@ export default function PaymentSettings({
           ))}
           {id === "stripe" ? (
             <small>
-              In Stripe, add a webhook for payment_intent.succeeded at{" "}
+              In Stripe, add a webhook for payment_intent.succeeded and checkout.session.completed at{" "}
               <code>
                 {typeof window === "undefined" ? "" : window.location.origin}
                 /api/payment/webhook
