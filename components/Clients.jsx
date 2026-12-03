@@ -546,7 +546,7 @@ export function Account({ mode = "login" }) {
           <AccessForm kind={mode} onSuccess={refresh} />
           <div className="accountart">
             <img
-              src="/media/wordmark.jpg"
+              src="/media/instagram/studio-identity.webp"
               alt="Lush Ladies Beauty by Claire Kelly"
             />
           </div>

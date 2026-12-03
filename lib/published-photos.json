@@ -1,218 +1,198 @@
 [
   {
-    "src": "/media/studio.jpg",
-    "caption": "The treatment room in Hawkwood, dressed for Christmas",
-    "category": "Studio",
-    "width": 1543,
-    "height": 2057,
-    "source": "https://www.facebook.com/photo.php?fbid=1876910714013595",
-    "sha256": "87b9bb5e2b99c5896749db77176dafec22740ccc05aba033b4f685f356a260c9"
+    "src": "/media/instagram/pink-biab.webp",
+    "caption": "A builder gel manicure in a delicate pink shade",
+    "category": "Nails",
+    "width": 1290,
+    "height": 1720,
+    "source": "https://www.instagram.com/lushladiesbeauty/p/DUljDoIDCxF/"
   },
   {
-    "src": "/media/lash-lift-01.jpg",
+    "src": "/media/instagram/lvl-lashes.webp",
     "caption": "A closer look at an LVL lash lift",
     "category": "Lashes",
-    "width": 2240,
-    "height": 2944,
-    "source": "https://www.facebook.com/photo.php?fbid=1860757648962235",
-    "sha256": "471d083bf9960f3f35f71470fc5e3d2f95793d30da77222aa191ca9126413e12"
+    "width": 906,
+    "height": 1208,
+    "source": "https://www.instagram.com/lushladiesbeauty/p/DUaslgoDFNx/"
   },
   {
-    "src": "/media/lash-lift-02.jpg",
-    "caption": "The finished lashes from a little further back",
-    "category": "Lashes",
-    "width": 1328,
-    "height": 1728,
-    "source": "https://www.facebook.com/photo.php?fbid=1860757645628902",
-    "sha256": "ed019647a544bfbed48cb2bc9b8f878ff1d3f3d5ff33586ca089c7b8034a3da1"
+    "src": "/media/instagram/brow-lamination.webp",
+    "caption": "A close view of a brushed brow",
+    "category": "Brows",
+    "width": 1290,
+    "height": 1720,
+    "source": "https://www.instagram.com/lushladiesbeauty/p/DU_S-TijH4M/"
   },
   {
-    "src": "/media/lash-lift-03.jpg",
-    "caption": "A lash lift and tint by Claire",
-    "category": "Lashes",
-    "width": 1440,
-    "height": 1920,
-    "source": "https://www.facebook.com/photo.php?fbid=1676074367430565",
-    "sha256": "4035d58ca2770cec7e2224401aff40ef971c4b65cc923e66ba0e21e25b32dead"
-  },
-  {
-    "src": "/media/lash-aftercare.jpg",
-    "caption": "Claire’s lash lift aftercare notes",
-    "category": "Aftercare",
-    "width": 1440,
-    "height": 1920,
-    "source": "https://www.facebook.com/photo.php?fbid=1655108349527167",
-    "sha256": "f6d10a0e3f685c4e21a3aa148f26dc9b43ced00d18c8ebfa033c8110ec2f548c"
-  },
-  {
-    "src": "/media/reviews.jpg",
-    "caption": "Notes from salon clients",
-    "category": "Reviews",
-    "width": 1080,
-    "height": 1350,
-    "source": "https://www.facebook.com/photo.php?fbid=1641007604270575",
-    "sha256": "fd04719fea1d33882426459ab8fe08376ac47d9e24316aedff13227c1c98381f"
-  },
-  {
-    "src": "/media/kind-words-01.jpg",
-    "caption": "Clients share their experiences with Claire",
-    "category": "Reviews",
-    "width": 1080,
-    "height": 1350,
-    "source": "https://www.facebook.com/photo.php?fbid=1641007600937242",
-    "sha256": "1e561a79e83c8584eb47159e3a747c0882039aaaed2d79e5e4ff2e4dc0a60ac8"
-  },
-  {
-    "src": "/media/kind-words-02.jpg",
-    "caption": "More feedback from salon clients",
-    "category": "Reviews",
-    "width": 1080,
-    "height": 1350,
-    "source": "https://www.facebook.com/photo.php?fbid=1641007597603909",
-    "sha256": "a7f49aebeb585b8261752fcf2515ede15a02422c2d01bbe43e027c4807c30643"
-  },
-  {
-    "src": "/media/skin-aftercare.jpg",
-    "caption": "Claire’s microneedling aftercare guide",
-    "category": "Aftercare",
-    "width": 1320,
-    "height": 1474,
-    "source": "https://www.facebook.com/photo.php?fbid=1640922217612447",
-    "sha256": "8d50c5b5853298e50bbb95b0ebdc62a454319ef021a573709fca0da06364dcac"
-  },
-  {
-    "src": "/media/skin-treatment.jpg",
-    "caption": "Microneedling and BioRePeel in the treatment room",
+    "src": "/media/instagram/biorepeel-film.webp",
+    "caption": "A BioRePeel facial with Claire",
     "category": "Skin",
-    "width": 1320,
-    "height": 1621,
-    "source": "https://www.facebook.com/photo.php?fbid=1640921154279220",
-    "sha256": "9de1d94e77f9028262f87400742860be3b1325f7e61331b5897bd6cb320ba465"
+    "width": 360,
+    "height": 640,
+    "source": "https://www.instagram.com/lushladiesbeauty/reel/DUoEYu-jDu3/"
   },
   {
-    "src": "/media/vouchers.jpg",
-    "caption": "Claire’s Valentine’s gift voucher announcement",
+    "src": "/media/instagram/lash-lift-finish.webp",
+    "caption": "Freshly lifted lashes at the studio",
+    "category": "Lashes",
+    "width": 1322,
+    "height": 1720,
+    "source": "https://www.instagram.com/lushladiesbeauty/p/DdeFiSHjDMs/"
+  },
+  {
+    "src": "/media/instagram/lash-lift-profile.webp",
+    "caption": "A lash lift in profile",
+    "category": "Lashes",
+    "width": 1290,
+    "height": 1720,
+    "source": "https://www.instagram.com/lushladiesbeauty/p/DWE2gJhDKjc/"
+  },
+  {
+    "src": "/media/instagram/brow-lamination-detail.webp",
+    "caption": "A closer look at the brow finish",
+    "category": "Brows",
+    "width": 1297,
+    "height": 1720,
+    "source": "https://www.instagram.com/lushladiesbeauty/p/DU_S-TijH4M/"
+  },
+  {
+    "src": "/media/instagram/skin-treatment.webp",
+    "caption": "Microneedling and BioRePeel",
+    "category": "Skin",
+    "width": 1350,
+    "height": 1688,
+    "source": "https://www.instagram.com/lushladiesbeauty/p/DUjAjxCjE5p/"
+  },
+  {
+    "src": "/media/instagram/lash-lift-detail.webp",
+    "caption": "The lash lift, up close",
+    "category": "Lashes",
+    "width": 1309,
+    "height": 1720,
+    "source": "https://www.instagram.com/lushladiesbeauty/p/DdeFiSHjDMs/"
+  },
+  {
+    "src": "/media/instagram/lvl-lashes-angle.webp",
+    "caption": "The LVL result from another angle",
+    "category": "Lashes",
+    "width": 1200,
+    "height": 1600,
+    "source": "https://www.instagram.com/lushladiesbeauty/p/DUaslgoDFNx/"
+  },
+  {
+    "src": "/media/instagram/microneedling-film.webp",
+    "caption": "A still from Claire’s winter microneedling film",
+    "category": "Skin",
+    "width": 360,
+    "height": 640,
+    "source": "https://www.instagram.com/lushladiesbeauty/reel/DTtUhqvjMUZ/"
+  },
+  {
+    "src": "/media/instagram/voucher-campaign.webp",
+    "caption": "Claire’s Valentine’s voucher campaign",
     "category": "Gift vouchers",
-    "width": 1320,
-    "height": 1744,
-    "source": "https://www.facebook.com/photo.php?fbid=1640920360945966",
-    "sha256": "249521cd2e15f589b43935bf1474c266b668a4f2559eb2d87917aaeda8baa884"
+    "width": 1290,
+    "height": 1720,
+    "source": "https://www.instagram.com/lushladiesbeauty/p/DUi-K--DIJg/"
   },
   {
-    "src": "/media/wordmark.jpg",
-    "caption": "Lush Ladies Beauty by Claire Kelly",
+    "src": "/media/instagram/hawkwood-studio.webp",
+    "caption": "Claire’s Christmas diary announcement",
     "category": "Studio",
-    "width": 842,
-    "height": 376,
-    "source": "https://www.facebook.com/photo.php?fbid=1637280994643236",
-    "sha256": "74a290030fef3f9fd15875c31f0cc2facf4ab4eb1f0f8419ae300225b971567f"
+    "width": 1290,
+    "height": 1720,
+    "source": "https://www.instagram.com/lushladiesbeauty/p/DeCYdbzsy6j/"
   },
   {
-    "src": "/media/about-claire.jpg",
-    "caption": "Meet Claire Kelly, the therapist behind Lush Ladies Beauty",
+    "src": "/media/instagram/about-claire.webp",
+    "caption": "Meet Claire Kelly, the therapist behind Lush Ladies",
     "category": "Studio",
-    "width": 1170,
-    "height": 1462,
-    "source": "https://www.facebook.com/photo.php?fbid=1637280427976626",
-    "sha256": "753143cf4d6653809521adcfc8a0d5aa53e292bc3da078364da11320ff3b00cc"
+    "width": 1376,
+    "height": 1720,
+    "source": "https://www.instagram.com/lushladiesbeauty/p/DUabB-vDCDv/"
   },
   {
-    "src": "/media/skin-01.jpg",
-    "caption": "A closer look at a client’s skin in Claire’s treatment room",
-    "category": "Skin",
-    "width": 1536,
-    "height": 2048,
-    "source": "https://www.facebook.com/photo.php?fbid=1637279577976711",
-    "sha256": "72fe4cd5c85cc6350e73302ccacaea239de3389ee9ac0294b00056a817ac1fa7"
-  },
-  {
-    "src": "/media/logo.jpg",
-    "caption": "The Lush Ladies Beauty emblem",
+    "src": "/media/instagram/studio-identity.webp",
+    "caption": "Claire’s 2026 Lush Ladies Beauty branding",
     "category": "Studio",
     "width": 1024,
     "height": 1024,
-    "source": "https://www.facebook.com/photo.php?fbid=1635929018111767",
-    "sha256": "17fcac1d4bd464c6658b3b28b65c675c977c29614ef5277b92bc54cd1f48d065"
+    "source": "https://www.instagram.com/lushladiesbeauty/p/DTbX_d8DH5d/"
   },
   {
-    "src": "/media/dermaplaning.jpg",
-    "caption": "Dermaplaning as shown in Claire's treatment guide",
-    "category": "Skin",
-    "width": 618,
-    "height": 772,
-    "source": "https://www.facebook.com/photo.php?fbid=1575381194166550",
-    "sha256": "5f65abada6fb50c63c2304055607a728b58cadd06f140baaae221e7cf4e34fa8"
+    "src": "/media/instagram/lash-aftercare.webp",
+    "caption": "Claire’s lash lift aftercare tips",
+    "category": "Aftercare",
+    "width": 1425,
+    "height": 1900,
+    "source": "https://www.instagram.com/lushladiesbeauty/p/DVJZKE1jIl5/"
   },
   {
-    "src": "/media/skin-facial.jpg",
-    "caption": "A facial treatment illustration shared by Claire",
-    "category": "Skin",
-    "width": 562,
-    "height": 440,
-    "source": "https://www.facebook.com/photo.php?fbid=1292221282482544",
-    "sha256": "20e5258c571e363856cfc7a0ff59d0c3e5033a50647202807853804e800805cb"
+    "src": "/media/instagram/skin-aftercare.webp",
+    "caption": "What to expect after microneedling",
+    "category": "Aftercare",
+    "width": 1338,
+    "height": 1529,
+    "source": "https://www.instagram.com/lushladiesbeauty/p/DUgZaPqjEYU/"
   },
   {
-    "src": "/media/voucher-display.jpg",
-    "caption": "Salon gift vouchers laid out on the treatment counter",
-    "category": "Gift vouchers",
-    "width": 1170,
-    "height": 1170,
-    "source": "https://www.facebook.com/photo.php?fbid=862814822089861",
-    "sha256": "8366d657d475566ce602f18cf920c8cf9ab202defd480c2a5ab34f73dadc0aa0"
+    "src": "/media/instagram/client-reviews-one.webp",
+    "caption": "Kind words from studio clients",
+    "category": "Reviews",
+    "width": 1080,
+    "height": 1350,
+    "source": "https://www.instagram.com/lushladiesbeauty/p/DUlAsfBjEJo/"
   },
   {
-    "src": "/media/brows-01.jpg",
-    "caption": "A close view of a brushed brow",
-    "category": "Brows",
-    "width": 510,
-    "height": 442,
-    "source": "https://www.facebook.com/photo.php?fbid=2149253495373680",
-    "sha256": "8f1f555e31211107a1373955d1c82c01e375d52e7a884ba43129a8c56a9582e8"
+    "src": "/media/instagram/client-reviews-two.webp",
+    "caption": "Four notes from Claire’s clients",
+    "category": "Reviews",
+    "width": 1080,
+    "height": 1350,
+    "source": "https://www.instagram.com/lushladiesbeauty/p/DUlAsfBjEJo/"
   },
   {
-    "src": "/media/brows-02.jpg",
-    "caption": "A brow transformation from the salon gallery",
-    "category": "Brows",
-    "width": 540,
-    "height": 960,
-    "source": "https://www.facebook.com/photo.php?fbid=2082516665380697",
-    "sha256": "5cb6c32cb020f2cdf87c90a9af9927df6de88688fbc33c1195c404e924e4b738"
+    "src": "/media/instagram/client-reviews-three.webp",
+    "caption": "More kind words from clients",
+    "category": "Reviews",
+    "width": 1080,
+    "height": 1350,
+    "source": "https://www.instagram.com/lushladiesbeauty/p/DUlAsfBjEJo/"
   },
   {
-    "src": "/media/brows-arch.jpg",
-    "caption": "A closer look at a brow arch",
-    "category": "Brows",
-    "width": 1280,
-    "height": 1712,
-    "source": "https://www.facebook.com/photo.php?fbid=1932168093748889",
-    "sha256": "72cc9a74815fd8d6f3b803b67c246d91ace03727110d62bf94120e22cbd09604"
+    "src": "/media/instagram/black-friday-collection.webp",
+    "caption": "Black Friday 2026 · the voucher collection",
+    "category": "Archive",
+    "width": 1320,
+    "height": 1314,
+    "source": "https://www.instagram.com/lushladiesbeauty/p/DgNT31JjMMI/",
+    "archive": true
   },
   {
-    "src": "/media/brows-angled.jpg",
-    "caption": "Angled views of a brow treatment",
-    "category": "Brows",
-    "width": 718,
-    "height": 960,
-    "source": "https://www.facebook.com/photo.php?fbid=1918043765161322",
-    "sha256": "648ffa9744ee0f4b001b6dd0f22471ff012f9df8361edaada67aad9e8e1b1c7c"
+    "src": "/media/instagram/black-friday-lashes.webp",
+    "caption": "Black Friday 2026 · lash lift voucher",
+    "category": "Archive",
+    "width": 1311,
+    "height": 1305,
+    "source": "https://www.instagram.com/lushladiesbeauty/p/DgNT31JjMMI/",
+    "archive": true
   },
   {
-    "src": "/media/led-light.jpg",
-    "caption": "The red LED light during a facial",
-    "category": "Skin",
-    "width": 720,
-    "height": 960,
-    "source": "https://www.facebook.com/photo.php?fbid=2113184198980610",
-    "sha256": "995d8f7a4ec5588a480ce715a3a5a59f21d0350bccff486a6732a605c27e7b62"
+    "src": "/media/instagram/black-friday-facial.webp",
+    "caption": "Black Friday 2026 · dermaplaning voucher",
+    "category": "Archive",
+    "width": 1306,
+    "height": 1301,
+    "source": "https://www.instagram.com/lushladiesbeauty/p/DgNT31JjMMI/",
+    "archive": true
   },
   {
-    "src": "/media/nails-01.jpg",
-    "caption": "A French manicure with a silver glitter accent",
-    "category": "Nails",
-    "width": 960,
-    "height": 960,
-    "source": "https://www.facebook.com/photo.php?fbid=1950391278593237",
-    "sha256": "ff1cd79d571f40c17f24fab5b34e4032c3fc900c3fc8bdc39daab7d0d8defa09"
+    "src": "/media/instagram/black-friday-microneedling.webp",
+    "caption": "Black Friday 2026 · microneedling voucher",
+    "category": "Archive",
+    "width": 1315,
+    "height": 1309,
+    "source": "https://www.instagram.com/lushladiesbeauty/p/DgNT31JjMMI/",
+    "archive": true
   }
 ]

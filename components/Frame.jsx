@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useEffect, useRef, useId } from "react";
 import Icon from "./Icon";
-import { facebook, whatsapp, phone } from "../lib/salon";
+import { instagram, whatsapp, phone } from "../lib/salon";
 export function Wordmark() {
   const id = useId();
   return (
@@ -14,26 +14,8 @@ export function Wordmark() {
       aria-label="Lush Ladies Beauty by Claire Kelly"
     >
       <defs>
-        <filter id={id + "-ink"} colorInterpolationFilters="sRGB">
-          <feColorMatrix
-            type="matrix"
-            values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 -4 0 0 3.74"
-          />
-        </filter>
-        <mask
-          id={id + "-mask"}
-          maskUnits="userSpaceOnUse"
-          x="0"
-          y="0"
-          width="842"
-          height="376"
-        >
-          <image
-            href="/media/wordmark.jpg"
-            width="842"
-            height="376"
-            filter={"url(#" + id + "-ink)"}
-          />
+        <mask id={id + "-mask"} maskUnits="userSpaceOnUse" x="35" y="11" width="767" height="321">
+          <image href="/media/instagram/signed-wordmark.png" x="35" y="11" width="767" height="321" />
         </mask>
       </defs>
       <rect
@@ -156,7 +138,7 @@ export function Footer() {
           <h3>Get in touch</h3>
           <a href={"tel:+447738954200"}>{phone}</a>
           <a href={whatsapp()}>Message Claire</a>
-          <a href={facebook}>Facebook</a>
+          <a href={instagram}>Instagram</a>
         </div>
       </div>
       <div className="footlast">

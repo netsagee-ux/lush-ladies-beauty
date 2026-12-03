@@ -106,7 +106,7 @@ export default async function Page({ params, searchParams }) {
           <h2>Photos and reviews</h2>
           <p>
             The gallery includes images Claire has shared on the salon’s
-            Facebook page. Get in touch to ask about an image, change your
+            Instagram profile. Get in touch to ask about an image, change your
             account details or request removal of your information.
           </p>
           <a

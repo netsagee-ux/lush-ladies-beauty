@@ -2,7 +2,6 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useState, useEffect, useRef } from "react";
-import albumLinks from "../lib/album-links.json";
 import Icon from "./Icon";
 import {
   categories,
@@ -11,62 +10,31 @@ import {
   phone,
   days,
   facebook,
+  instagram,
   questions,
   money,
 } from "../lib/salon";
 import { useData } from "./useStudio";
+const studioImages = "/media/instagram/";
 const slides = [
-  {
-    label: "LVL lashes",
-    photo: "/media/lash-lift-01.jpg",
-    alt: "An LVL lash lift photographed by Claire",
-    position: "50% 45%",
-  },
-  {
-    label: "Skin treatments",
-    photo: "/media/dermaplaning.jpg",
-    alt: "A dermaplaning treatment from Claire’s studio album",
-    position: "50% 48%",
-  },
-  {
-    label: "French nails",
-    photo: "/media/nails-01.jpg",
-    alt: "A French manicure with a silver glitter accent by Claire",
-    position: "50% 54%",
-  },
+  { photo: "pink-biab", alt: "A fresh soft pink BIAB manicure photographed by Claire", position: "54% 48%" },
+  { photo: "lash-lift-profile", alt: "Lashes lifted and tinted at Claire’s studio", position: "52% 36%" },
+  { photo: "brow-lamination-detail", alt: "Freshly laminated brows with a dark brown tint", position: "50% 48%" },
 ];
 const workSamples = [
-  {
-    slug: "brows",
-    title: "A brow appointment",
-    caption: "Before and after",
-    src: "/media/brows-arch.jpg",
-  },
-  {
-    slug: "lashes",
-    title: "An LVL lash lift",
-    caption: "The finished lashes",
-    src: "/media/lash-lift-02.jpg",
-  },
-  {
-    slug: "skin",
-    title: "LED light therapy",
-    caption: "In the treatment room",
-    src: "/media/led-light.jpg",
-  },
-  {
-    slug: "nails",
-    title: "French tips",
-    caption: "With a silver glitter edge",
-    src: "/media/nails-01.jpg",
-  },
+  { slug: "brows", title: "A brow appointment", caption: "Brushed up brows", src: "brow-lamination" },
+  { slug: "lashes", title: "An LVL lash lift", caption: "The finished lashes", src: "lvl-lashes" },
+  { slug: "skin", title: "A BioRePeel facial", caption: "In the treatment room", src: "biorepeel-treatment" },
+  { slug: "nails", title: "Soft pink BIAB", caption: "A soft pink gel finish", src: "pink-biab" },
 ];
+const instagramReel = instagram + "reel/DUoEYu-jDu3/";
 function Photo({
   src,
   alt = "",
   sizes = "(max-width: 700px) 95vw, 45vw",
   position,
   priority = false,
+  artwork = false,
 }) {
   return src?.startsWith("/media/") ? (
     <Image
@@ -75,6 +43,7 @@ function Photo({
       fill
       sizes={sizes}
       preload={priority}
+      className={artwork ? "instagram-artwork" : undefined}
       style={{ objectFit: "cover", objectPosition: position || "center" }}
       quality={85}
     />
@@ -111,7 +80,7 @@ export function Hero() {
     <section className="hero moving" aria-label="Lush Ladies Beauty">
       <div className="hero-photo" key={slide.photo}>
         <Photo
-          src={slide.photo}
+          src={studioImages + slide.photo + ".webp"}
           alt={slide.alt}
           sizes="100vw"
           priority={active === 0}
@@ -150,10 +119,10 @@ function Matches({ photos, group }) {
 }
 function imageFor(slug, photos) {
   const known = {
-    skin: "/media/skin-01.jpg",
-    brows: "/media/brows-01.jpg",
-    lashes: "/media/lash-lift-02.jpg",
-    nails: "/media/nails-01.jpg",
+    skin: studioImages + "biorepeel-treatment.webp",
+    brows: studioImages + "brow-lamination.webp",
+    lashes: studioImages + "lvl-lashes.webp",
+    nails: studioImages + "pink-biab.webp",
     waxing: Matches({ photos, group: "waxing" }),
   };
   return known[slug];
@@ -301,6 +270,7 @@ export function GalleryGrid({ photos, limit }) {
               <Photo
                 src={p.src}
                 alt={p.caption}
+                artwork={["Archive", "Aftercare", "Reviews", "Studio", "Gift vouchers"].includes(p.category)}
                 sizes="(max-width: 640px) 46vw, 30vw"
               />
             </span>
@@ -341,6 +311,9 @@ export function GalleryGrid({ photos, limit }) {
                 <a href={item.src} target="_blank" rel="noreferrer">
                   View full size
                 </a>
+                {item.source?.startsWith(instagram) && (
+                  <> · <a href={item.source} target="_blank" rel="noreferrer">Instagram post</a></>
+                )}
               </p>
               <button
                 aria-label="Next photograph"
@@ -371,7 +344,7 @@ export function VoucherBlock() {
       </div>
       <div className="giftcard">
         <img
-          src="/media/wordmark.jpg"
+          src={studioImages + "signed-wordmark.png"}
           alt="Lush Ladies Beauty by Claire Kelly"
         />
         <small>GIFT VOUCHER</small>
@@ -448,7 +421,7 @@ function TreatmentIndex({ photos, services }) {
                 prefetch={false}
               >
                 <Photo
-                  src={imageFor(c.slug, photos) || "/media/studio.jpg"}
+                  src={imageFor(c.slug, photos) || studioImages + "studio-bed.webp"}
                   alt=""
                   sizes="(max-width: 760px) 76vw, 35vw"
                 />
@@ -494,9 +467,9 @@ export function Home({ photos }) {
         </div>
         <figure className="edit-photo">
           <Photo
-            src="/media/dermaplaning.jpg"
-            alt="A close view of a dermaplaning treatment"
-            position="50% 42%"
+            src={studioImages + "studio-bed.webp"}
+            alt="The treatment bed in Claire’s Hawkwood studio"
+            position="50% 44%"
           />
         </figure>
       </section>
@@ -519,7 +492,7 @@ export function Home({ photos }) {
             >
               <span className="discovery-photo">
                 <Photo
-                  src={item.src}
+                  src={studioImages + item.src + ".webp"}
                   alt={item.caption}
                   sizes="(max-width: 640px) 70vw, 30vw"
                 />
@@ -553,8 +526,9 @@ export function Home({ photos }) {
         <div className="wrap">
           <figure>
             <Photo
-              src="/media/gift-voucher-still-life.webp"
-              alt="A blush Lush Ladies Beauty gift voucher with an ivory envelope"
+              src={studioImages + "voucher-campaign.webp"}
+              position="50% 48%"
+              alt="Claire’s Valentine’s voucher photograph, styled as a newspaper front page"
             />
           </figure>
           <div>
@@ -578,9 +552,9 @@ export function Home({ photos }) {
         <div>
           <div className="claire-portrait">
             <img
-              src="/media/about-claire.jpg"
-              width="1170"
-              height="1462"
+              src={studioImages + "claire-portrait.webp"}
+              width="642"
+              height="644"
               alt="Claire Kelly"
               loading="lazy"
             />
@@ -612,8 +586,7 @@ export function Home({ photos }) {
           <a
             className="textlink"
             href={
-              photos.find((p) => p.src === "/media/kind-words-01.jpg")
-                ?.source || facebook + "reviews/"
+              instagram + "p/DUlAsfBjEJo/"
             }
           >
             Read the original review
@@ -665,13 +638,13 @@ export function Treatments({ slug, photos }) {
           <Photo
             src={
               cat
-                ? imageFor(slug, photos) || "/media/studio.jpg"
-                : "/media/dermaplaning.jpg"
+                ? imageFor(slug, photos) || studioImages + "studio-bed.webp"
+                : studioImages + "studio-bed.webp"
             }
             alt={
-              cat
+              cat && imageFor(slug, photos)
                 ? cat.heading + " at the studio"
-                : "Dermaplaning from the studio album"
+                : "The treatment bed in Claire’s Hawkwood studio"
             }
           />
         </figure>
@@ -708,37 +681,20 @@ export function Treatments({ slug, photos }) {
   );
 }
 function Film() {
-  const [watch, setWatch] = useState(false);
   return (
     <section className="film">
       <div>
-        <span className="eyebrow">IN THE TREATMENT ROOM</span>
+        <span className="eyebrow">From Claire’s Instagram</span>
         <h2>A BioRePeel with Claire</h2>
         <p>Watch Claire at work in her Hawkwood studio.</p>
-        <a
-          className="textlink"
-          href="https://www.facebook.com/reel/1239763514185279/"
-          target="_blank"
-          rel="noreferrer"
-        >
-          Open the film on Facebook
+        <a className="textlink" href={instagramReel} target="_blank" rel="noreferrer">
+          Watch the reel on Instagram
         </a>
       </div>
-      {watch ? (
-        <iframe
-          title="Claire’s BioRePeel treatment film"
-          src="https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1239763514185279%2F&show_text=false&width=267&t=0"
-          allow="encrypted-media; fullscreen; picture-in-picture"
-          allowFullScreen
-        />
-      ) : (
-        <button className="filmposter" onClick={() => setWatch(true)}>
-          <img src="/media/skin-treatment.jpg" alt="" />
-          <span>
-            <Icon name="play" size={18} /> Play the film
-          </span>
-        </button>
-      )}
+      <a className="filmposter" href={instagramReel} target="_blank" rel="noreferrer" aria-label="Watch Claire’s BioRePeel treatment on Instagram">
+        <img src={studioImages + "biorepeel-film.webp"} alt="Claire applying a BioRePeel facial" />
+        <span><Icon name="play" size={18} /> Watch the reel</span>
+      </a>
     </section>
   );
 }
@@ -750,30 +706,7 @@ export function Gallery({ photos }) {
         a treatment to see the photos, or open one for a closer look.
       </Intro>
       <GalleryGrid photos={photos} />
-      <p>
-        <a className="textlink" href={facebook + "photos/"}>
-          See Claire’s full Facebook album
-        </a>
-      </p>
-      <details className="archive-links">
-        <summary>More photographs from the Facebook album</summary>
-        <div>
-          {Object.entries(albumLinks).map(([category, items]) => (
-            <section key={category}>
-              <h3>{category}</h3>
-              <ul>
-                {items.map((item) => (
-                  <li key={item.source}>
-                    <a href={item.source} target="_blank" rel="noreferrer">
-                      {item.caption}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ))}
-        </div>
-      </details>
+      <p><a className="textlink" href={instagram} target="_blank" rel="noreferrer">See Claire’s Instagram</a></p>
       <Film />
     </div>
   );
@@ -799,14 +732,14 @@ export function About() {
         </div>
         <a
           className="storyphoto"
-          href="/media/about-claire.jpg"
+          href={instagram + "p/DUabB-vDCDv/"}
           target="_blank"
           rel="noreferrer"
           aria-label="Open Claire’s original introduction"
         >
           <Photo
-            src="/media/about-claire.jpg"
-            alt="Claire’s original introduction, with her portrait and the story of Lush Ladies Beauty"
+            src={studioImages + "about-claire.webp"}
+            alt="Claire’s Instagram introduction, with her portrait and the story of Lush Ladies Beauty"
             position="center"
           />
         </a>
@@ -881,7 +814,7 @@ export function Vouchers() {
       <div className="split top">
         <div className="voucherpreview">
           <div className="giftcard">
-            <img src="/media/wordmark.jpg" alt="Lush Ladies Beauty" />
+            <img src={studioImages + "signed-wordmark.png"} alt="Lush Ladies Beauty" />
             <small>GIFT VOUCHER</small>
             {to && <strong>For {to}</strong>}
             {amount && <span>£{amount}</span>}
