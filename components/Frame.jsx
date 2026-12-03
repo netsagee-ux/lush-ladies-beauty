@@ -109,45 +109,45 @@ export function Header() {
 }
 export function Footer() {
   return (
-    <footer>
-      <div className="footgrid">
-        <div>
-          <Link href="/">
-            <Wordmark />
-          </Link>
-          <p>
-            Beauty appointments with Claire Kelly
-            <br />
-            Hawkwood, East Kilbride
-          </p>
+    <footer id="site-footer" className="studio-footer">
+      <div className="wrap">
+        <div className="footer-layout">
+          <div className="footer-identity">
+            <Link href="/" aria-label="Lush Ladies Beauty home"><Wordmark /></Link>
+            <p>Beauty appointments with Claire Kelly</p>
+            <Link className="footer-location" href="/contact">
+              <Icon name="pin" size={16} /> Hawkwood, East Kilbride
+            </Link>
+          </div>
+          <nav className="footer-column" aria-labelledby="footer-studio">
+            <h2 id="footer-studio">At the studio</h2>
+            <Link href="/treatments">Treatments</Link>
+            <Link href="/gallery">Gallery</Link>
+            <Link href="/about">Meet Claire</Link>
+            <Link href="/vouchers">Gift vouchers</Link>
+            <Link href="/offers">Studio offers</Link>
+          </nav>
+          <nav className="footer-column" aria-labelledby="footer-visit">
+            <h2 id="footer-visit">Your visit</h2>
+            <Link href="/book">Book an appointment</Link>
+            <Link href="/account">Your appointments</Link>
+            <Link href="/contact">Opening hours</Link>
+            <Link href="/faqs">Questions and policies</Link>
+          </nav>
+          <div className="footer-column footer-contact">
+            <h2>Get in touch</h2>
+            <a className="footer-phone" href="tel:+447738954200">{phone}</a>
+            <a className="footer-message" href={whatsapp()}>Message Claire <Icon name="arrow" size={14} /></a>
+            <SocialLinks />
+          </div>
         </div>
-        <div>
-          <h3>At the studio</h3>
-          <Link href="/treatments">Treatments</Link>
-          <Link href="/gallery">Gallery</Link>
-          <Link href="/about">Meet Claire</Link>
-          <Link href="/vouchers">Gift vouchers</Link>
-          <Link href="/offers">Studio offers</Link>
-        </div>
-        <div>
-          <h3>Your visit</h3>
-          <Link href="/book">Book an appointment</Link>
-          <Link href="/account">Your appointments</Link>
-          <Link href="/contact">Opening hours</Link>
-          <Link href="/faqs">Questions and policies</Link>
-        </div>
-        <div>
-          <h3>Get in touch</h3>
-          <a href={"tel:+447738954200"}>{phone}</a>
-          <a href={whatsapp()}>Message Claire</a>
-          <SocialLinks />
-        </div>
-      </div>
-      <div className="footlast">
-        <span>Lush Ladies Beauty by Claire Kelly</span>
-        <div>
-          <Link href="/privacy">Privacy</Link>
-          <Link href="/dashboard">Studio sign in</Link>
+        <div className="footer-base">
+          <span>Lush Ladies Beauty by Claire Kelly</span>
+          <div className="footer-legal">
+            <Link href="/privacy">Privacy</Link>
+            <Link href="/dashboard">Studio sign in</Link>
+          </div>
+          <span className="footer-credit">Developed by <a href="https://melostech.co/" target="_blank" rel="noopener noreferrer">Melos Technologies LLC<Icon name="arrow" size={13} /></a></span>
         </div>
       </div>
     </footer>
